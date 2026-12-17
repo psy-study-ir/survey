@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>پرسشنامه پژوهشی</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-1: #F4F7F9;
+      --bg-2: #E8F1F2;
+      --card: #FFFFFF;
+      --primary: #3F7679;
+      --primary-dark: #2F5C5F;
+      --primary-soft: #EBF4F4;
+      --text: #1E293B;
+      --muted: #64748B;
+      --border: #E2E8F0;
+    }
+    * { box-sizing: border-box; font-family: 'Vazirmatn', Tahoma, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      background: linear-gradient(155deg, var(--bg-1) 0%, var(--bg-2) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .top-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      z-index: 20;
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+    }
+    .progress-wrap { width: 100%; height: 5px; background: var(--border); }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary) 0%, #5CA0A4 100%);
+      transition: width 0.35s ease;
+    }
+    .progress-meta {
+      width: 100%;
+      padding: 6px 18px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .container {
+      width: 100%;
+      max-width: 560px;
+      padding: 64px 16px 44px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 22px;
+      padding: 28px 22px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      border-top: 4px solid var(--primary);
+      animation: cardIn 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 99px;
+      margin-bottom: 14px;
+    }
+    h2 { margin: 0 0 12px; font-size: 18.5px; line-height: 1.7; font-weight: 700; color: var(--text); }
+    p { margin: 0 0 14px; font-size: 14.5px; line-height: 1.95; color: var(--muted); }
+    p strong { color: var(--text); font-weight: 700; }
+    .incentive-callout {
+      background: linear-gradient(135deg, #F3F8F8 0%, #F5F2FA 100%);
+      border: 1px solid #DFEAEC;
+      border-right: 3.5px solid var(--primary);
+      border-radius: 14px;
+      padding: 13px 15px;
+      margin: 4px 0 18px;
+      font-size: 14px;
+      line-height: 1.9;
+      color: var(--text);
+    }
+    .q-text { font-size: 16.5px; font-weight: 600; line-height: 1.85; margin-bottom: 20px; color: var(--text); }
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .opt-btn {
+      width: 100%;
+      text-align: right;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 15px;
+      font-size: 14.5px;
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .opt-btn:hover { border-color: var(--primary); background: #F8FCFC; }
+    .opt-btn:active { transform: scale(0.99); }
+    .opt-radio {
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      border-radius: 50%;
+      border: 2px solid #CBD5E1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+    .opt-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+    .opt-btn.selected .opt-radio {
+      border-color: var(--primary);
+      background: var(--primary);
+    }
+    .opt-btn.selected .opt-radio::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #fff;
+    }
+    .opt-btn.blinking {
+      animation: porslineBlink 0.32s ease-in-out;
+    }
+    @keyframes porslineBlink {
+      0%   { background: var(--primary); color: #fff; border-color: var(--primary); }
+      45%  { background: var(--primary-soft); color: var(--primary-dark); border-color: var(--primary); }
+      100% { background: var(--primary); color: #fff; border-color: var(--primary); }
+    }
+    .input-field {
+      width: 100%;
+      padding: 14px 15px;
+      font-size: 15.5px;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 14px;
+      outline: none;
+      background: #FAFCFD;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .input-field:focus { border-color: var(--primary); background: #fff; }
+    .nav { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; gap: 10px; }
+    .btn { border: none; border-radius: 13px; padding: 12px 22px; font-size: 14.5px; font-weight: 600; cursor: pointer; transition: 0.15s; text-decoration: none; display: inline-block; }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(63, 118, 121, 0.22); }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-full { width: 100%; text-align: center; padding: 14px 18px; }
+    .btn-ghost { background: transparent; color: var(--muted); padding: 10px 12px; font-size: 13.5px; }
+    .btn-ghost:hover { color: var(--text); background: rgba(100, 116, 139, 0.08); }
+    .error-msg { color: #DC2626; font-size: 13px; margin-top: -6px; margin-bottom: 12px; display: none; }
+
+    /* استایل پاستلی و روشن صفحه پروفایل اختصاصی */
+    .profile-wrap { display: flex; flex-direction: column; gap: 16px; margin-top: 12px; }
+    .profile-section {
+      border-radius: 18px;
+      padding: 18px 16px;
+      border: 1px solid #E5ECF0;
+    }
+    .sec-mindbody {
+      background: linear-gradient(160deg, #F7FBFB 0%, #F8F5FC 100%);
+      border-color: #E2ECF0;
+    }
+    .sec-focus {
+      background: linear-gradient(160deg, #F4F8FD 0%, #F7F4FC 100%);
+      border-color: #E4E8F5;
+    }
+    .profile-title {
+      font-size: 15.8px;
+      font-weight: 700;
+      color: #1E293B;
+      margin-bottom: 6px;
+    }
+    .archetype-tag {
+      display: inline-block;
+      font-size: 12.8px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+    .tag-mindbody { background: #E4F2F1; color: #26595A; border: 1px solid #CBE4E2; }
+    .tag-focus    { background: #E9EFFB; color: #2F4F7F; border: 1px solid #D1DDF5; }
+
+    .metric-row { margin-bottom: 13px; }
+    .metric-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.2px;
+      font-weight: 600;
+      color: #1E293B;
+      margin-bottom: 6px;
+    }
+    .metric-pct {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 99px;
+    }
+    .metric-track {
+      width: 100%;
+      height: 9px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .metric-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.8s ease;
+    }
+    .insight-box {
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 13px;
+      padding: 13px 14px;
+      margin-top: 14px;
+      font-size: 13.4px;
+      line-height: 2;
+      color: #1E293B;
+      border: 1px solid rgba(226, 232, 240, 0.9);
+    }
+    .insight-box p {
+      margin: 0 0 9px;
+      font-size: 13.4px;
+      line-height: 2;
+      color: #1E293B;
+    }
+    .insight-box p:last-child { margin-bottom: 0; }
+    .tip-box {
+      border-radius: 13px;
+      padding: 13px 14px;
+      margin-top: 11px;
+      font-size: 13px;
+      line-height: 1.95;
+    }
+    .tip-mindbody { background: #EDF6F4; border: 1px solid #D3E8E4; color: #244F4B; }
+    .tip-focus    { background: #F4F0FA; border: 1px solid #DFD6F2; color: #4A3B73; }
+    .tip-title { font-weight: 700; font-size: 13.4px; margin-bottom: 5px; }
+
+    .screenshot-hint {
+      text-align: center;
+      font-size: 12.2px;
+      color: var(--muted);
+      background: #F8FAFC;
+      border: 1px dashed #CBD5E1;
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin-top: 4px;
+    }
+    .profile-note {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.8;
+    }
+    .privacy-pill {
+      background: #F1F7F7;
+      border: 1px solid #D5E7E7;
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 12.6px;
+      line-height: 1.85;
+      color: var(--primary-dark);
+      margin-bottom: 16px;
+    }
+    .gift-box {
+      background: linear-gradient(135deg, #F3F8F8 0%, #F5F1FA 100%);
+      border: 1px solid #DCE8EC;
+      border-radius: 16px;
+      padding: 16px;
+      margin: 16px 0;
+    }
+    .gift-title {
+      font-size: 14.8px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+    .gift-desc {
+      font-size: 13.2px;
+      line-height: 1.9;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+    .crisis-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+      margin-top: 18px;
+      font-size: 13px;
+      line-height: 1.95;
+      color: var(--muted);
+    }
+    /* استایل پاستلی و مدرن جعبه‌ابزار در صفحه پایان */
+    .toolkit-header {
+      background: linear-gradient(135deg, #F0F7F7 0%, #F4F0FA 100%);
+      border: 1px solid #DCE8EC;
+      border-radius: 18px;
+      padding: 18px 16px;
+      margin: 18px 0 14px;
+    }
+    .toolkit-kicker {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #D1E4E4;
+      padding: 3px 10px;
+      border-radius: 99px;
+      margin-bottom: 8px;
+    }
+    .toolkit-main-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #1E293B;
+      margin: 0 0 6px;
+      line-height: 1.6;
+    }
+    .toolkit-sub {
+      font-size: 13px;
+      line-height: 1.9;
+      color: #475569;
+      margin: 0 0 12px;
+    }
+    .toolkit-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .tech-card {
+      border-radius: 18px;
+      padding: 17px 15px;
+      border: 1px solid transparent;
+    }
+    .tech-1 { background: linear-gradient(160deg, #F3FAF9 0%, #FFFFFF 100%); border-color: #D5EBE8; }
+    .tech-2 { background: linear-gradient(160deg, #F6F3FC 0%, #FFFFFF 100%); border-color: #E2DAF4; }
+    .tech-3 { background: linear-gradient(160deg, #F2F7FD 0%, #FFFFFF 100%); border-color: #D7E5F7; }
+    .tech-4 { background: linear-gradient(160deg, #FDF4F6 0%, #FFFFFF 100%); border-color: #F3DCE1; }
+
+    .tech-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .tech-num {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .tech-1 .tech-num { background: #DDF0EE; color: #245755; }
+    .tech-2 .tech-num { background: #EAE2FA; color: #4E3C7A; }
+    .tech-3 .tech-num { background: #DFECFA; color: #2B527E; }
+    .tech-4 .tech-num { background: #F9E3E7; color: #843B47; }
+
+    .tech-title {
+      font-size: 14.8px;
+      font-weight: 700;
+      color: #1E293B;
+      line-height: 1.6;
+    }
+    .tech-en {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #64748B;
+      margin-top: 1px;
+    }
+    .tech-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 11px;
+    }
+    .tech-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #334155;
+      line-height: 1.5;
+    }
+    .tech-why {
+      font-size: 12.8px;
+      line-height: 1.9;
+      color: #475569;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin-bottom: 11px;
+      border: 1px solid rgba(226, 232, 240, 0.8);
+    }
+    .tech-steps {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .tech-steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      line-height: 1.85;
+      color: #1E293B;
+    }
+    .step-dot {
+      width: 19px;
+      height: 19px;
+      min-width: 19px;
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 4px;
+    }
+    .tech-1 .step-dot { background: #E3F3F1; color: #245755; }
+    .tech-2 .step-dot { background: #EFE9FB; color: #4E3C7A; }
+    .tech-3 .step-dot { background: #E5EFFB; color: #2B527E; }
+    .tech-4 .step-dot { background: #FAE9EC; color: #843B47; }
+
+    .quick-guide {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      overflow: hidden;
+      margin: 14px 0;
+    }
+    .quick-guide-title {
+      background: #F1F6F8;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #1E293B;
+      border-bottom: 1px solid #E2E8F0;
+    }
+    .quick-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.2px;
+    }
+    .quick-table th {
+      text-align: right;
+      background: #F8FAFC;
+      color: #475569;
+      font-weight: 700;
+      padding: 9px 10px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+    .quick-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #F1F5F9;
+      color: #1E293B;
+      line-height: 1.75;
+      vertical-align: top;
+    }
+    .quick-table tr:last-child td { border-bottom: none; }
+    .quick-table td:nth-child(2) { font-weight: 600; color: var(--primary-dark); }
+    .btn-soft {
+      background: #FFFFFF;
+      color: var(--primary-dark);
+      border: 1.5px solid #C5DEDE;
+      box-shadow: none;
+    }
+    .btn-soft:hover { background: #F4FAFA; border-color: var(--primary); }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="progress-meta">
+      <span id="metaPercent">۰٪</span>
+    </div>
+  </div>
+
+  <div class="container"><div class="card" id="app"></div></div>
+
+  <script>
+const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxCp1Mhca4nwJNkaDxBCBP3N8YP5prekjDZX2rCX6D44RTqVWk9kId1jwYR8epO7jRVAg/exec";
+    const TOOLKIT_PDF_URL = "https://drive.google.com/uc?export=download&id=1AsVt0IKhq4PAsRkHKAxEkECmqk-ZxfnN";
+
+    const SCALES = {
+      ASRS: [
+        {v:0, l:"هرگز"},
+        {v:1, l:"به ندرت"},
+        {v:2, l:"بعضی اوقات"},
+        {v:3, l:"اغلب"},
+        {v:4, l:"همیشه"}
+      ],
+      MAIA: [
+        {v:0, l:"۰ - هرگز"},
+        {v:1, l:"۱ - خیلی به ندرت"},
+        {v:2, l:"۲ - به ندرت"},
+        {v:3, l:"۳ - برخی اوقات"},
+        {v:4, l:"۴ - بیشتر اوقات"},
+        {v:5, l:"۵ - همیشه"}
+      ],
+      PAQ: [
+        {v:1, l:"۱ - کاملاً مخالفم"},
+        {v:2, l:"۲ - مخالفم"},
+        {v:3, l:"۳ - تا حدودی مخالفم"},
+        {v:4, l:"۴ - نه موافقم و نه مخالفم"},
+        {v:5, l:"۵ - تا حدودی موافقم"},
+        {v:6, l:"۶ - موافقم"},
+        {v:7, l:"۷ - کاملاً موافقم"}
+      ],
+      PHQ: [
+        {v:0, l:"اصلاً"},
+        {v:1, l:"چند روز"},
+        {v:2, l:"بیش از نیمی از روزها"},
+        {v:3, l:"تقریباً هر روز"}
+      ],
+      GAD: [
+        {v:0, l:"اصلاً"},
+        {v:1, l:"چندین روز"},
+        {v:2, l:"بیش از نیمی از روزها"},
+        {v:3, l:"تقریباً هر روز"}
+      ],
+      ISI_13: [
+        {v:0, l:"هرگز"},
+        {v:1, l:"کمی"},
+        {v:2, l:"متوسط"},
+        {v:3, l:"شدید"},
+        {v:4, l:"بسیار شدید"}
+      ],
+      ISI_4: [
+        {v:0, l:"بسیار راضی"},
+        {v:1, l:"راضی"},
+        {v:2, l:"متوسط"},
+        {v:3, l:"ناراضی"},
+        {v:4, l:"بسیار ناراضی"}
+      ],
+      ISI_5: [
+        {v:0, l:"هرگز تداخل نمی‌کند"},
+        {v:1, l:"کمی"},
+        {v:2, l:"نسبتاً"},
+        {v:3, l:"زیاد"},
+        {v:4, l:"بسیار زیاد تداخل می‌کند"}
+      ],
+      ISI_6: [
+        {v:0, l:"اصلاً قابل توجه نیست"},
+        {v:1, l:"کمی"},
+        {v:2, l:"نسبتاً"},
+        {v:3, l:"زیاد"},
+        {v:4, l:"بسیار زیاد قابل توجه است"}
+      ],
+      ISI_7: [
+        {v:0, l:"اصلاً نگران نیستم"},
+        {v:1, l:"کمی"},
+        {v:2, l:"نسبتاً"},
+        {v:3, l:"زیاد"},
+        {v:4, l:"بسیار زیاد نگرانم"}
+      ]
+    };
+
+    const ALL_BLOCKS = [
+      {
+        code: "ASRS",
+        intro: "هر عبارت را به دقت بخوانید و مشخص کنید که در مجموع رفتار شما <strong>در طول شش ماه گذشته</strong> با کدام گزینه مطابقت دارد. پاسخ درست و غلط وجود ندارد؛ صادقانه‌ترین پاسخ، مفیدترین پاسخ است.",
+        items: [
+          { id: "ASRS_1",  text: "زمانی که مجبور به انجام کار مشکل یا خسته‌کننده‌ای هستید، چقدر ممکن است به دلیل بی‌دقتی اشتباه کنید؟", opts: SCALES.ASRS },
+          { id: "ASRS_2",  text: "زمانی که در حال انجام یک کار تکراری یا خسته‌کننده هستید، چقدر ممکن است در حفظ تمرکز خود مشکل داشته باشید؟", opts: SCALES.ASRS },
+          { id: "ASRS_3",  text: "زمانی که کسی به‌طور مستقیم در حال صحبت با شماست، چقدر پیش آمده که حواستان پرت شود و حرف‌های او را متوجه نشوید؟", opts: SCALES.ASRS },
+          { id: "ASRS_4",  text: "وقتی بخش‌های دشوار یک کار انجام شده، چقدر پیش می‌آید که در جمع‌بندی و به‌پایان‌رساندن جزئیات نهایی آن مشکل داشته باشید؟", opts: SCALES.ASRS },
+          { id: "ASRS_5",  text: "زمانی که باید کاری را انجام دهید که نیازمند نظم و سازمان‌دهی است، چقدر در مرتب‌کردن و سامان‌دادن کارها مشکل دارید؟", opts: SCALES.ASRS },
+          { id: "ASRS_6",  text: "زمانی که کاری دارید که انجام آن نیازمند تفکر زیاد است، چقدر پیش آمده که شروع آن را به تأخیر بیندازید یا از شروع آن اجتناب کنید؟", opts: SCALES.ASRS },
+          { id: "ASRS_7",  text: "چقدر پیش می‌آید که وسایلتان را در جای درست خود نگذارید و در پیدا کردن آن‌ها مشکل داشته باشید؟", opts: SCALES.ASRS },
+          { id: "ASRS_8",  text: "چقدر پیش آمده که حواس شما با فعالیت‌ها یا صداهای اطراف شما پرت شود؟", opts: SCALES.ASRS },
+          { id: "ASRS_9",  text: "چقدر پیش آمده که قرار ملاقات‌ها یا تعهدات خود را فراموش کنید؟", opts: SCALES.ASRS },
+          { id: "ASRS_10", text: "زمانی که مجبور باشید به مدت طولانی در یک جا بنشینید، چقدر دست‌ها یا پاهایتان وول می‌خورند؟", opts: SCALES.ASRS },
+          { id: "ASRS_11", text: "چقدر پیش آمده که در یک مجلس یا موقعیت‌های دیگر که انتظار می‌رود آرام نشسته باشید، صندلی خود را ترک کنید؟", opts: SCALES.ASRS },
+          { id: "ASRS_12", text: "چقدر احساس بی‌قراری یا ناآرامی می‌کنید؟", opts: SCALES.ASRS },
+          { id: "ASRS_13", text: "زمانی که برای استراحت کردن زمان کافی دارید، چقدر پیش آمده که نتوانید آرام بگیرید و استراحت کنید؟", opts: SCALES.ASRS },
+          { id: "ASRS_14", text: "چقدر احساس می‌کنید که بیش از حد فعال بوده و مجبور به انجام کارها هستید، شبیه اینکه نیرویی در درونتان وجود دارد که شما را به حرکت درمی‌آورد؟", opts: SCALES.ASRS },
+          { id: "ASRS_15", text: "چقدر پیش آمده است که در یک موقعیت اجتماعی به مدت طولانی صحبت کنید؟", opts: SCALES.ASRS },
+          { id: "ASRS_16", text: "چقدر پیش آمده است که در زمان یک مکالمه، صحبت دیگران را به خاطر صحبت خود قطع کنید، قبل از اینکه آن‌ها صحبت خود را تمام کنند؟", opts: SCALES.ASRS },
+          { id: "ASRS_17", text: "چقدر پیش آمده که برای ورود به یک موقعیت، زمانی که نیازمند صبر کردن است، نتوانید منتظر بمانید؟", opts: SCALES.ASRS },
+          { id: "ASRS_18", text: "وقتی دیگران مشغول کارند، چقدر وسط کار آن‌ها می‌پرید؟", opts: SCALES.ASRS }
+        ]
+      },
+      {
+        code: "MAIA2",
+        intro: "جملات زیر را بخوانید و مشخص کنید هر یک از آن‌ها به‌طور کلی تا چه حد در مورد شما در زندگی روزانه صادق است.",
+        items: [
+          { id: "MAIA_1",  text: "به هنگام احساس تنش و استرس متوجه محل فشار آن در بدنم می‌شوم.", opts: SCALES.MAIA },
+          { id: "MAIA_2",  text: "زمانی که در بدنم حس ناخوشایند (جسمانی) دارم، متوجه می‌شوم.", opts: SCALES.MAIA },
+          { id: "MAIA_3",  text: "متوجه هستم در کدام قسمت بدنم احساس خوشایند و راحتی دارم.", opts: SCALES.MAIA },
+          { id: "MAIA_4",  text: "من به تغییرات ریتم تنفسم (تند شدن یا کند شدن آن) توجه می‌کنم.", opts: SCALES.MAIA },
+          { id: "MAIA_5",  text: "من احساس ناخوشایند جسمی را تا زمانی که شدید شود نادیده می‌گیرم.", opts: SCALES.MAIA },
+          { id: "MAIA_6",  text: "وقتی دچار حس‌های بدنی ناخوشایند می‌شوم حواسم را از آن‌ها منحرف می‌کنم.", opts: SCALES.MAIA },
+          { id: "MAIA_7",  text: "به هنگام درد و ناخوشی جسمی سعی می‌کنم بر آن تسلط پیدا کنم.", opts: SCALES.MAIA },
+          { id: "MAIA_8",  text: "تلاش می‌کنم درد را نادیده بگیرم.", opts: SCALES.MAIA },
+          { id: "MAIA_9",  text: "وقتی احساس ناخوشی (جسمی) دارم با تمرکز بر موضوع دیگری آن را نادیده می‌گیرم.", opts: SCALES.MAIA },
+          { id: "MAIA_10", text: "زمانی که حس بدنی ناخوشایندی دارم خود را با موضوع دیگری مشغول می‌کنم تا مجبور نباشم آن را حس کنم.", opts: SCALES.MAIA },
+          { id: "MAIA_11", text: "زمانی که درد جسمی دارم آشفته و ناراحت می‌شوم.", opts: SCALES.MAIA },
+          { id: "MAIA_12", text: "زمانی که احساس ناخوشی جسمی دارم نگران می‌شوم که مشکلی وجود داشته باشد.", opts: SCALES.MAIA },
+          { id: "MAIA_13", text: "می‌توانم به حس بدنی ناخوشایند توجه کنم بدون آنکه نگران آن شوم.", opts: SCALES.MAIA },
+          { id: "MAIA_14", text: "زمانی که حس ناخوشی و درد جسمی دارم می‌توانم آرام باشم و نگران نشوم.", opts: SCALES.MAIA },
+          { id: "MAIA_15", text: "زمانی که حس ناخوشی (جسمی) و درد دارم نمی‌توانم آن را از ذهنم بیرون کنم.", opts: SCALES.MAIA },
+          { id: "MAIA_16", text: "می‌توانم به ریتم تنفسم توجه کنم بدون اینکه حواسم به اتفاقات بیرونی پرت شود.", opts: SCALES.MAIA },
+          { id: "MAIA_17", text: "علی‌رغم اتفاقاتی که در اطرافم می‌افتد می‌توانم آگاهی‌ام را به حس‌های درون بدنم حفظ کنم.", opts: SCALES.MAIA },
+          { id: "MAIA_18", text: "زمانی که در حال صحبت با کسی هستم می‌توانم به وضعیت بدنی‌ام (ژست بدنی) توجه کنم.", opts: SCALES.MAIA },
+          { id: "AC_1",    text: "برای اطمینان از خواندن دقیق جملات، لطفاً در این سؤال گزینه «۴ - بیشتر اوقات» را انتخاب کنید.", opts: SCALES.MAIA },
+          { id: "MAIA_19", text: "می‌توانم آگاهی‌ام را به سمت بدنم برگردانم حتی اگر حواسم پرت شود.", opts: SCALES.MAIA },
+          { id: "MAIA_20", text: "می‌توانم توجه‌ام را از افکارم به احساس‌های بدنی‌ام برگردانم.", opts: SCALES.MAIA },
+          { id: "MAIA_21", text: "حتی وقتی جایی از بدنم درد می‌کند یا حس ناخوشایند دارد می‌توانم به وضعیت کلی بدنم آگاه باشم.", opts: SCALES.MAIA },
+          { id: "MAIA_22", text: "می‌توانم به‌طور هشیارانه بر کل بدنم تمرکز کنم.", opts: SCALES.MAIA },
+          { id: "MAIA_23", text: "هنگامی که عصبانی می‌شوم متوجه هستم که چطور بدنم تغییر می‌کند.", opts: SCALES.MAIA },
+          { id: "MAIA_24", text: "وقتی در زندگی‌ام دچار مشکلی می‌شوم می‌توانم اثر آن را بر بدنم احساس کنم.", opts: SCALES.MAIA },
+          { id: "MAIA_25", text: "بعد از یک تجربه آرامش‌بخش متوجه احساس متفاوت بدنم می‌شوم.", opts: SCALES.MAIA },
+          { id: "MAIA_26", text: "زمانی که احساس راحتی دارم متوجه‌ام که تنفسم راحت و آزاد می‌شود.", opts: SCALES.MAIA },
+          { id: "MAIA_27", text: "زمانی که خوشحال و شاد هستم متوجه می‌شوم که چطور بدنم تغییر می‌کند.", opts: SCALES.MAIA },
+          { id: "MAIA_28", text: "زمانی که ناراحت و آشفته‌ام می‌توانم در خلوت درونم آرامش پیدا کنم.", opts: SCALES.MAIA },
+          { id: "MAIA_29", text: "زمانی که توجه و آگاهی‌ام را بر بدنم متمرکز می‌کنم احساس آرامش می‌کنم.", opts: SCALES.MAIA },
+          { id: "MAIA_30", text: "می‌توانم با توجه و تنظیم تنفسم استرسم را کم کنم.", opts: SCALES.MAIA },
+          { id: "MAIA_31", text: "زمانی که در افکارم گیر افتاده‌ام می‌توانم با تمرکز بر بدنم یا تنفسم ذهنم را آرام کنم.", opts: SCALES.MAIA },
+          { id: "MAIA_32", text: "به اطلاعاتی که بدنم درباره حالت هیجانی‌ام می‌دهد گوش می‌کنم.", opts: SCALES.MAIA },
+          { id: "MAIA_33", text: "زمانی که آشفته و ناراحتم وقت می‌گذارم تا احساسات بدنی‌ام را شناسایی کنم.", opts: SCALES.MAIA },
+          { id: "MAIA_34", text: "به حس‌های بدنی‌ام توجه می‌کنم تا به من بگوید چه کار باید انجام دهم.", opts: SCALES.MAIA },
+          { id: "MAIA_35", text: "بدنم برای من مثل یک خانه امن و آرام است.", opts: SCALES.MAIA },
+          { id: "MAIA_36", text: "احساس می‌کنم بدنم مانند یک مکان امن به من امنیت و آرامش می‌دهد.", opts: SCALES.MAIA },
+          { id: "MAIA_37", text: "به احساس‌های بدنی‌ام اعتماد دارم.", opts: SCALES.MAIA }
+        ]
+      },
+      {
+        code: "PAQ",
+        intro: "میزان موافقت یا مخالفت خود را با هر یک از عبارات زیر نشان دهید. برخی سؤالات به احساسات بد یا ناخوشایند (مثل غم، خشم یا ترس) و برخی به احساسات خوب یا خوشایند (مثل شادی، لذت یا شور و هیجان) اشاره دارند.",
+        items: [
+          { id: "PAQ_1",  text: "وقتی احساس بدی دارم (هیجان ناخوشایندی را تجربه می‌کنم)، نمی‌توانم کلمات مناسب برای توصیف آن احساسات پیدا کنم.", opts: SCALES.PAQ },
+          { id: "PAQ_2",  text: "وقتی احساس بدی دارم، نمی‌دانم که آیا غمگینم، خشمگینم یا ترسیده‌ام.", opts: SCALES.PAQ },
+          { id: "PAQ_3",  text: "مایلم تا آنچه احساس می‌کنم را نادیده بگیرم.", opts: SCALES.PAQ },
+          { id: "PAQ_4",  text: "وقتی احساس خوبی دارم (هیجان خوشایندی را تجربه می‌کنم)، نمی‌توانم کلمات مناسبی برای توصیف این احساسات پیدا کنم.", opts: SCALES.PAQ },
+          { id: "PAQ_5",  text: "وقتی احساس خوبی دارم، نمی‌دانم که آیا شادم، هیجان‌زده‌ام یا سرگرم.", opts: SCALES.PAQ },
+          { id: "PAQ_6",  text: "ترجیح می‌دهم که احساساتم در پس‌زمینه ذهنم باشند، نه اینکه روی آن‌ها متمرکز شوم.", opts: SCALES.PAQ },
+          { id: "PAQ_7",  text: "وقتی احساس بدی دارم، نمی‌توانم درباره آن احساسات با عمق یا جزئیات صحبت کنم.", opts: SCALES.PAQ },
+          { id: "PAQ_8",  text: "وقتی احساس بدی دارم، نمی‌توانم معنا و مفهومی در این احساسات پیدا کنم؛ این احساسات برایم بی‌معنا هستند.", opts: SCALES.PAQ },
+          { id: "PAQ_9",  text: "به احساساتم توجه نمی‌کنم.", opts: SCALES.PAQ },
+          { id: "PAQ_10", text: "وقتی احساس خوبی دارم، نمی‌توانم درباره آن احساسات با عمق یا جزئیات صحبت کنم.", opts: SCALES.PAQ },
+          { id: "PAQ_11", text: "وقتی احساس خوبی دارم، نمی‌توانم معنا و مفهومی در این احساسات پیدا کنم؛ این احساسات برایم بی‌معنا هستند.", opts: SCALES.PAQ },
+          { id: "PAQ_12", text: "معمولاً تلاش می‌کنم از فکر کردن درباره آنچه احساس می‌کنم اجتناب کنم.", opts: SCALES.PAQ },
+          { id: "AC_2",   text: "برای اطمینان از دقت پاسخ‌گویی، لطفاً در این سؤال گزینه «۲ - مخالفم» را انتخاب کنید.", opts: SCALES.PAQ },
+          { id: "PAQ_13", text: "وقتی اتفاق بدی می‌افتد، برایم سخت است که آنچه احساس می‌کنم را در قالب کلمات قرار دهم.", opts: SCALES.PAQ },
+          { id: "PAQ_14", text: "وقتی احساس بدی دارم، درباره اینکه چه هیجانی دارم (هیجانم چیست) سردرگم می‌شوم.", opts: SCALES.PAQ },
+          { id: "PAQ_15", text: "ترجیح می‌دهم به جای احساساتم، بر چیزهایی که می‌توانم واقعاً ببینم یا لمس کنم تمرکز کنم.", opts: SCALES.PAQ },
+          { id: "PAQ_16", text: "وقتی اتفاق خوبی می‌افتد، برایم سخت است که آنچه احساس می‌کنم را در قالب کلمات قرار دهم.", opts: SCALES.PAQ },
+          { id: "PAQ_17", text: "وقتی احساس خوبی دارم، درباره اینکه چه هیجانی دارم (هیجانم چیست) سردرگم می‌شوم.", opts: SCALES.PAQ },
+          { id: "PAQ_18", text: "تلاش نمی‌کنم تا با هیجاناتم در تماس باشم.", opts: SCALES.PAQ },
+          { id: "PAQ_19", text: "وقتی احساس بدی دارم، اگر تلاش کنم احساسم را توصیف کنم، نمی‌دانم چه بگویم.", opts: SCALES.PAQ },
+          { id: "PAQ_20", text: "هنگامی که احساس بدی دارم، به وسیله آن احساسات گیج می‌شوم.", opts: SCALES.PAQ },
+          { id: "PAQ_21", text: "برایم مهم نیست بدانم چه احساسی دارم.", opts: SCALES.PAQ },
+          { id: "PAQ_22", text: "وقتی احساس خوبی دارم، اگر تلاش کنم تا احساسم را توصیف کنم، نمی‌دانم چه بگویم.", opts: SCALES.PAQ },
+          { id: "PAQ_23", text: "وقتی احساس خوبی دارم، به وسیله آن احساسات گیج می‌شوم.", opts: SCALES.PAQ },
+          { id: "PAQ_24", text: "برایم عجیب است که درباره هیجاناتم فکر کنم.", opts: SCALES.PAQ }
+        ]
+      },
+      {
+        code: "PHQ8",
+        intro: "<strong>در دو هفته گذشته</strong>، چقدر به‌وسیله مسائل زیر اذیت شده‌اید؟",
+        items: [
+          { id: "PHQ_1", text: "کم‌علاقگی یا کم‌لذت بردن از کارهایی که می‌کنید", opts: SCALES.PHQ },
+          { id: "PHQ_2", text: "احساس دلتنگی، افسردگی یا ناامیدی", opts: SCALES.PHQ },
+          { id: "PHQ_3", text: "مشکل به خواب رفتن، در خواب ماندن، یا بیش از حد خوابیدن", opts: SCALES.PHQ },
+          { id: "PHQ_4", text: "احساس خستگی کردن یا کم‌انرژی بودن", opts: SCALES.PHQ },
+          { id: "PHQ_5", text: "بی‌اشتهایی یا پرخوری", opts: SCALES.PHQ },
+          { id: "PHQ_6", text: "احساس بد نسبت به خود داشتن، یا احساس شکست خوردن، یا ناامید کردن خود یا خانواده", opts: SCALES.PHQ },
+          { id: "PHQ_7", text: "مشکل تمرکز حواس روی چیزها، مثل خواندن روزنامه یا تماشای تلویزیون", opts: SCALES.PHQ },
+          { id: "PHQ_8", text: "آهسته حرکت کردن یا صحبت کردن طوری که مردم متوجه شوند؛ یا برعکس، ناراحت و بی‌قرار بودن که باعث حرکت بیش از حد معمول شود", opts: SCALES.PHQ }
+        ]
+      },
+      {
+        code: "GAD7",
+        intro: "<strong>در دو هفته گذشته</strong>، چقدر به‌وسیله هر یک از مسائل زیر اذیت شده‌اید؟",
+        items: [
+          { id: "GAD_1", text: "احساس عصبی بودن، اضطراب یا دلشوره شدید", opts: SCALES.GAD },
+          { id: "GAD_2", text: "قادر نبودن به جلوگیری یا کنترل نگرانی", opts: SCALES.GAD },
+          { id: "GAD_3", text: "نگرانی بیش از حد در مورد چیزهای مختلف", opts: SCALES.GAD },
+          { id: "GAD_4", text: "سختی در آرام بودن و احساس آرامش", opts: SCALES.GAD },
+          { id: "GAD_5", text: "آنقدر بی‌قرار بودن که آرام نشستن سخت باشد", opts: SCALES.GAD },
+          { id: "GAD_6", text: "به آسانی آزرده یا تحریک شدن", opts: SCALES.GAD },
+          { id: "GAD_7", text: "احساس ترس به دلیل اینکه ممکن است اتفاق وحشتناکی رخ دهد", opts: SCALES.GAD }
+        ]
+      },
+      {
+        code: "ISI",
+        intro: "لطفاً شدت مشکل یا مشکلات بی‌خوابی کنونی (<strong>در دو هفته اخیر</strong>) خود را تخمین بزنید.",
+        items: [
+          { id: "ISI_1", text: "مشکل در به خواب رفتن", opts: SCALES.ISI_13 },
+          { id: "ISI_2", text: "مشکل در تداوم خواب (بیدار شدن در طول شب)", opts: SCALES.ISI_13 },
+          { id: "ISI_3", text: "مشکل در بیدار شدن بسیار زود", opts: SCALES.ISI_13 },
+          { id: "ISI_4", text: "میزان رضایت یا عدم رضایت شما از الگوی اخیر خوابتان چگونه است؟", opts: SCALES.ISI_4 },
+          { id: "ISI_5", text: "فکر می‌کنید مشکل خواب شما تا چه حد در کارکرد روزانه شما (برای مثال خستگی روزانه، توانایی انجام کارهای روزمره، تمرکز، حافظه، خلق و غیره) تداخل می‌کند؟", opts: SCALES.ISI_5 },
+          { id: "ISI_6", text: "فکر می‌کنید نسبت به دیگران چقدر مشکل خوابیدن شما از نظر تخریب کیفیت زندگی‌تان قابل توجه است؟", opts: SCALES.ISI_6 },
+          { id: "ISI_7", text: "در حال حاضر تا چه اندازه درباره مشکل خواب خود نگران یا آشفته هستید؟", opts: SCALES.ISI_7 }
+        ]
+      }
+    ];
+
+    const CLINICAL_ITEMS = [
+      {
+        id: "Clin_Med",
+        text: "آیا در حال حاضر داروی روان‌پزشکی (ضدافسردگی، ضداضطراب، داروی ADHD) یا داروی مؤثر بر ضربان قلب مصرف می‌کنید؟",
+        opts: [{v:"No", l:"خیر"}, {v:"Yes", l:"بله"}, {v:"Skip", l:"مایل به پاسخ نیستم"}]
+      },
+      {
+        id: "Clin_Dis",
+        text: "آیا به بیماری مزمن عصبی، قلبی، تیروئید کنترل‌نشده، درد مزمن یا اختلال خواب تشخیص‌داده‌شده (مثل آپنه خواب) مبتلا هستید؟",
+        opts: [{v:"No", l:"خیر"}, {v:"Yes", l:"بله"}, {v:"Skip", l:"مایل به پاسخ نیستم"}]
+      }
+    ];
+
+    const startTime = Date.now();
+    let isiStartTime = null;
+    let isiEndTime = null;
+    let isLocked = false;
+    let cachedProfileHtml = "";
+    const answers = {};
+    const app = document.getElementById('app');
+    const progressBar = document.getElementById('progressBar');
+    const metaPercent = document.getElementById('metaPercent');
+
+    function toFaNum(num) {
+      return String(num).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+    }
+
+    function toEnNum(str) {
+      return String(str)
+        .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+        .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+    }
+
+    function normalizeCityText(str) {
+      return String(str)
+        .replace(/ي/g, "ی")
+        .replace(/ك/g, "ک")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    const randomizedBlocks = shuffle(ALL_BLOCKS);
+    const blockOrderStr = randomizedBlocks.map(b => b.code).join(">");
+
+    const steps = [];
+    steps.push({ type: "consent" });
+    steps.push({ type: "age" });
+    steps.push({ type: "city" });
+    steps.push({ type: "choice", id: "Gender", badge: "اطلاعات اولیه", text: "جنسیت",
+      opts: [{v:"Female", l:"زن"}, {v:"Male", l:"مرد"}, {v:"PreferNot", l:"مایل به بیان نیستم"}] });
+    steps.push({ type: "choice", id: "Education", badge: "اطلاعات اولیه", text: "آخرین مدرک تحصیلی",
+      opts: [{v:"UnderDip", l:"زیر دیپلم"}, {v:"Diploma", l:"دیپلم"}, {v:"BA", l:"کاردانی یا کارشناسی"}, {v:"MA", l:"کارشناسی ارشد"}, {v:"PhD", l:"دکتری"}] });
+    steps.push({ type: "choice", id: "Occupation", badge: "اطلاعات اولیه", text: "وضعیت فعلی شغلی/تحصیلی",
+      opts: [{v:"Student", l:"دانشجو"}, {v:"Employed", l:"شاغل"}, {v:"Homemaker", l:"خانه‌دار"}, {v:"UnemployedRetired", l:"بدون شغل یا بازنشسته"}] });
+
+    randomizedBlocks.forEach((b) => {
+      steps.push({
+        type: "intro",
+        badge: "دستورالعمل",
+        text: b.intro,
+        isIsiIntro: b.code === "ISI"
+      });
+      b.items.forEach((item, itemIdx) => steps.push({
+        type: "choice",
+        badge: "",
+        isIsiLast: b.code === "ISI" && itemIdx === b.items.length - 1,
+        ...item
+      }));
+    });
+
+    CLINICAL_ITEMS.forEach(item => steps.push({ type: "choice", badge: "سؤالات پایانی", ...item }));
+    steps.push({ type: "submit" });
+
+    let current = 0;
+
+    function scrollTopSmooth() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function render() {
+      isLocked = false;
+      const pct = Math.round((current / (steps.length - 1)) * 100);
+      progressBar.style.width = `${pct}%`;
+      metaPercent.textContent = `${toFaNum(pct)}٪`;
+
+      const s = steps[current];
+
+      app.style.animation = 'none';
+      app.offsetHeight;
+      app.style.animation = null;
+      scrollTopSmooth();
+
+      if (s.type === "consent") {
+        app.innerHTML = `
+          <span class="badge">پرسشنامه پژوهشی</span>
+          <h2>شرکت‌کننده گرامی، سلام!</h2>
+          <p>این پرسشنامه بخشی از یک پژوهش علمی برای بزرگسالان <strong>۱۸ تا ۶۵ سال</strong> است. پاسخ‌گویی حدود <strong>۱۰ تا ۱۳ دقیقه</strong> زمان می‌برد و مشارکت شما کاملاً <strong>داوطلبانه، ناشناس و محرمانه</strong> است. این فرم صرفاً پژوهشی است و جایگزین ارزیابی بالینی نیست.</p>
+         <div class="incentive-callout">
+            در پایان پرسشنامه، بلافاصله <strong>پروفایل تحلیلی سبک تمرکز، ارتباط ذهن و بدن و هیجان اختصاصی خود را</strong> همراه با پیشنهادهای عملی، و فایل <strong>«هدیه‌ی نحوه تنظیم سیستم عصبی و تمرکز»</strong> دریافت خواهید کرد.
+          </div>
+          <div class="q-text">آیا با آگاهی از موارد بالا، مایل به شرکت در این پژوهش هستید؟</div>
+          <div class="options">
+            <button class="opt-btn" onclick="blinkAndGo(this, nextStep)">
+              <span class="opt-radio"></span><span>بله، با رضایت کامل شرکت می‌کنم</span>
+            </button>
+            <button class="opt-btn" onclick="blinkAndGo(this, () => showScreenOut('سپاس از توجه شما. خروج شما با موفقیت ثبت شد.'))">
+              <span class="opt-radio"></span><span>خیر، مایل به شرکت نیستم</span>
+            </button>
+          </div>`;
+        return;
+      }
+
+      if (s.type === "age") {
+        app.innerHTML = `
+          <span class="badge">اطلاعات اولیه</span>
+          <div class="q-text">سن شما (به سال تمام) چقدر است؟</div>
+          <input type="text" id="ageInput" class="input-field" placeholder="مثلاً ۲۸" value="${answers.Age || ''}" inputmode="numeric" onkeydown="if(event.key==='Enter') handleAge()">
+          <div class="error-msg" id="ageErr">لطفاً یک عدد معتبر وارد کنید.</div>
+          <div class="nav">
+            <button class="btn btn-ghost" onclick="prevStep()">→ قبلی</button>
+            <button class="btn btn-primary" onclick="handleAge()">ادامه</button>
+          </div>`;
+        return;
+      }
+
+      if (s.type === "city") {
+        app.innerHTML = `
+          <span class="badge">اطلاعات اولیه</span>
+          <div class="q-text">شهر محل سکونت فعلی شما کدام است؟</div>
+          <input type="text" id="cityInput" class="input-field" placeholder="مثلاً تهران یا اصفهان" value="${answers.City || ''}" onkeydown="if(event.key==='Enter') handleCity()">
+          <div class="error-msg" id="cityErr">لطفاً نام شهر محل سکونت خود را وارد کنید.</div>
+          <div class="nav">
+            <button class="btn btn-ghost" onclick="prevStep()">→ قبلی</button>
+            <button class="btn btn-primary" onclick="handleCity()">ادامه</button>
+          </div>`;
+        return;
+      }
+
+      if (s.type === "intro") {
+        if (s.isIsiIntro && !isiStartTime) isiStartTime = Date.now();
+        app.innerHTML = `
+          <span class="badge">${s.badge}</span>
+          <div class="q-text" style="font-weight:500; font-size:15.5px; line-height:1.95;">${s.text}</div>
+          <div class="nav">
+            <button class="btn btn-ghost" onclick="prevStep()">→ قبلی</button>
+            <button class="btn btn-primary" onclick="nextStep()">شروع این بخش</button>
+          </div>`;
+        return;
+      }
+
+      if (s.type === "choice") {
+        const saved = answers[s.id];
+        const optsHtml = s.opts.map(o => `
+          <button class="opt-btn ${saved === o.v ? 'selected' : ''}" onclick='selectOpt(this, "${s.id}", ${JSON.stringify(o.v)})'>
+            <span class="opt-radio"></span>
+            <span>${o.l}</span>
+          </button>`).join('');
+        app.innerHTML = `
+          ${s.badge ? `<span class="badge">${s.badge}</span>` : ''}
+          <div class="q-text">${s.text}</div>
+          <div class="options">${optsHtml}</div>
+          <div class="nav">
+            <button class="btn btn-ghost" onclick="prevStep()">→ قبلی</button>
+            ${s.skippable ? `<button class="btn btn-ghost" onclick="skipOpt('${s.id}')">رد کردن این سؤال ←</button>` : `<span></span>`}
+          </div>`;
+        return;
+      }
+
+      if (s.type === "submit") {
+        submitAll();
+      }
+    }
+
+    function blinkAndGo(btn, callback) {
+      if (isLocked) return;
+      isLocked = true;
+      btn.classList.add('selected', 'blinking');
+      setTimeout(callback, 340);
+    }
+
+    function handleAge() {
+      const raw = toEnNum(document.getElementById('ageInput').value.trim());
+      const val = parseInt(raw, 10);
+      if (isNaN(val) || val < 10 || val > 100) {
+        document.getElementById('ageErr').style.display = 'block';
+        return;
+      }
+      if (val < 18 || val > 65) {
+        showScreenOut("سپاس از همراهی شما. جامعه هدف این پژوهش افراد ۱۸ تا ۶۵ سال هستند.");
+        return;
+      }
+      answers.Age = val;
+      nextStep();
+    }
+
+    function handleCity() {
+      const val = normalizeCityText(document.getElementById('cityInput').value);
+      if (val.length < 2) {
+        document.getElementById('cityErr').style.display = 'block';
+        return;
+      }
+      answers.City = val;
+      nextStep();
+    }
+
+    function selectOpt(btn, id, val) {
+      if (isLocked) return;
+      isLocked = true;
+      answers[id] = val;
+      if (steps[current].isIsiLast) {
+        isiEndTime = Date.now();
+      }
+      document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected', 'blinking'));
+      btn.classList.add('selected', 'blinking');
+      setTimeout(nextStep, 340);
+    }
+
+    function skipOpt(id) {
+      if (isLocked) return;
+      answers[id] = "";
+      nextStep();
+    }
+
+    function nextStep() { if (current < steps.length - 1) { current++; render(); } }
+    function prevStep() { if (current > 0 && !isLocked) { current--; render(); } }
+
+    function showScreenOut(msg) {
+      progressBar.style.width = "100%";
+      metaPercent.textContent = "۱۰۰٪";
+      app.innerHTML = `<h2>با تشکر از وقت شما</h2><p>${msg}</p>`;
+    }
+
+    // =========================================================================
+    // ساخت پروفایل ۱۰۰٪ اختصاصی بر اساس پاسخ‌های واقعی هر فرد (غیرتشخیصی)
+    // =========================================================================
+    function buildPersonalProfile() {
+      const getNum = (id, def = 0) => (typeof answers[id] === "number" ? answers[id] : def);
+      const avg = (ids) => ids.reduce((s, id) => s + getNum(id), 0) / ids.length;
+      const sum = (ids) => ids.reduce((s, id) => s + getNum(id), 0);
+
+      // --- بخش ۱: ارتباط ذهن، بدن و هیجان (MAIA-2 و PAQ) ---
+      const listenPct  = Math.round((avg(["MAIA_1","MAIA_2","MAIA_3","MAIA_4","MAIA_32","MAIA_33","MAIA_34"]) / 5) * 100);
+      const selfRegPct = Math.round((avg(["MAIA_28","MAIA_29","MAIA_30","MAIA_31"]) / 5) * 100);
+      const trustPct   = Math.round((avg(["MAIA_35","MAIA_36","MAIA_37"]) / 5) * 100);
+
+      const paqIds = Array.from({length: 24}, (_, i) => `PAQ_${i + 1}`);
+      const paqSum = paqIds.reduce((s, id) => s + getNum(id, 4), 0);
+      const clarityPct = Math.round(((168 - paqSum) / 144) * 100);
+
+      const negAppraisal = ["PAQ_1","PAQ_2","PAQ_7","PAQ_8","PAQ_13","PAQ_14","PAQ_19","PAQ_20"]
+        .reduce((s, id) => s + getNum(id, 4), 0);
+      const posAppraisal = ["PAQ_4","PAQ_5","PAQ_10","PAQ_11","PAQ_16","PAQ_17","PAQ_22","PAQ_23"]
+        .reduce((s, id) => s + getNum(id, 4), 0);
+
+      const bodyComposite = Math.round((listenPct + selfRegPct + trustPct) / 3);
+
+      let mbPattern = "", mbNarrative = "", mbTipTitle = "", mbTipText = "";
+
+      if (listenPct >= 62 && (selfRegPct < 52 || trustPct < 52)) {
+        mbPattern = "الگوی شما: گیرنده دقیقِ نیازمند لنگر آرامش";
+        mbNarrative = `
+          <p>شما تغییرات و جزئیات بدنی خود (مثل تپش، گرفتگی عضلانی یا تغییر تنفس) را خیلی دقیق متوجه می‌شوید؛ یعنی کانال دریافت اطلاعات بدنی‌تان بسیار فعال است. با این حال، در موقعیت‌های پرفشار، این حس‌ها به‌جای ایجاد آرامش ممکن است گاهی باعث نگرانی شوند یا آرام‌کردنشان زمان بیشتری ببرد.</p>
+          <p>${clarityPct >= 60
+            ? "نقطه قوت شما این است که در سطح ذهنی شفافیت هیجانی بالایی دارید و معمولاً می‌دانید دقیقاً چه احساسی را تجربه می‌کنید؛ همین وضوح می‌تواند به شما کمک کند سیگنال‌های بدنی را زودتر آرام کنید."
+            : "وقتی نشانه‌های بدنی پررنگ می‌شوند اما نام‌گذاری دقیق هیجان پشت آن‌ها سخت است، ممکن است احساس سنگینی مبهمی تجربه کنید. ساختن یک پل ساده بین آرام‌سازی تنفس و شناخت احساسات، این تنش را به‌تدریج کم می‌کند."}</p>`;
+        mbTipTitle = "پیشنهاد عملی برای شما: تکنیک «آه فیزیولوژیک» (۳۰ ثانیه)";
+        mbTipText = "وقتی تنش بدنی را شدید حس کردید، این چرخه را ۳ بار انجام دهید: یک دم عمیق از بینی بکشید، بلافاصله بدون بازدم یک دم کوتاه دوم بگیرید تا ریه‌ها کاملاً پر شوند، و بعد بازدم را خیلی آهسته و طولانی از دهان بیرون بدهید. این الگو مستقیماً به سیستم عصبی پیام امنیت می‌دهد.";
+      } else if (bodyComposite >= 60 && clarityPct >= 60) {
+        mbPattern = "الگوی شما: هم‌نوایی آگاهانه ذهن و بدن";
+        mbNarrative = `
+          <p>پاسخ‌های شما نشان می‌دهد ارتباط زنده و متعادلی میان دنیای درونی بدن و ادراک هیجانی‌تان وجود دارد. شما معمولاً زود متوجه نشانه‌های جسمیِ خستگی، تنش یا آرامش می‌شوید و هم‌زمان می‌توانید هیجان‌های خود را با وضوح خوبی تشخیص دهید و بیان کنید.</p>
+          <p>این ترکیب یک سرمایه ارزشمند در مدیریت استرس روزمره است؛ زیرا کمک می‌کند پیش از آنکه فشار روانی انباشته شود، نیاز واقعی خود (استراحت، گفت‌وگو یا تغییر فضا) را دقیق‌تر تشخیص دهید.</p>`;
+        mbTipTitle = "پیشنهاد عملی برای شما: «مکث پیشگیرانه هنگام تغییر فضا»";
+        mbTipText = "برای حفظ این مهارت در روزهای شلوغ، روزی دو بار دقیقاً هنگام تغییر فعالیت (مثلاً لحظه‌ای که کار را می‌بندید یا به خانه می‌رسید)، ۱۰ ثانیه شانه‌هایتان را رها کنید و از خود بپرسید: «بدنم الان بیشتر به حرکت نیاز دارد، سکوت یا استراحت؟»";
+      } else if (bodyComposite >= 60 && clarityPct < 60) {
+        mbPattern = "الگوی شما: بدنِ گویا، کلماتِ خاموش";
+        mbNarrative = `
+          <p>شما ارتباط قابل قبولی با حس‌های بدنی خود دارید و اغلب متوجه می‌شوید که بدنتان در آرامش است یا زیر فشار؛ اما وقتی نوبت به تفکیک دقیق هیجان‌ها یا توضیح دادن آن‌ها با کلمات می‌رسد، ممکن است احساس کنید لغات کافی ندارید یا ترجیح بدهید زیاد روی آن‌ها متمرکز نشوید.</p>
+          <p>به زبان ساده، بدنتان پیام‌ها را سریع‌تر از ذهنتان مخابره می‌کند؛ یعنی ممکن است اول احساس سنگینی یا بی‌حوصلگی کنید و مدتی بعد بفهمید دقیقاً چه احساسی پشت آن بوده است.</p>`;
+        mbTipTitle = "پیشنهاد عملی برای شما: «ترجمه حس به یک کلمه دقیق»";
+        mbTipText = "هر وقت یک تغییر بدنی (مثل گرفتگی فک، سنگینی سینه یا بی‌قراری) حس کردید، به‌جای برچسب کلی «حالم خوب نیست»، فقط ۲ ثانیه مکث کنید و یک کلمه دقیق‌تر انتخاب کنید (مثلاً: «کلافه‌ام»، «دلخورم»، «خسته‌ام» یا «نگرانم»). همین نام‌گذاری ساده شدت آشفتگی ذهنی را کم می‌کند.";
+      } else if (bodyComposite < 60 && clarityPct >= 60) {
+        mbPattern = "الگوی شما: ذهنِ شفاف، بدنِ در پس‌زمینه";
+        mbNarrative = `
+          <p>شما در سطح ذهنی و شناختی، درک روشنی از هیجان‌های خود دارید و معمولاً می‌توانید به‌خوبی توضیح دهید چه احساسی را تجربه می‌کنید. با این حال، در جریان کارهای روزمره، توجه شما بیشتر در «ذهن و افکار» می‌گذرد و ممکن است سیگنال‌های بدنی (مثل تنش عضلانی یا خستگی جسمی) را کمی دیرتر متوجه شوید.</p>
+          <p>این الگو در افراد دقیق و تحلیل‌گر بسیار رایج است؛ یعنی احساسات را خوب می‌فهمید، اما از ظرفیت بدنتان به‌عنوان ابزار آرام‌سازی کمتر استفاده می‌کنید.</p>`;
+        mbTipTitle = "پیشنهاد عملی برای شما: «اسکن ۲۰ ثانیه‌ای سه نقطه»";
+        mbTipText = "وقتی در ذهن خود متوجه یک هیجان (مثل نگرانی یا عصبانیت) شدید، به‌جای اینکه فقط به آن فکر کنید، ۲۰ ثانیه توجهتان را به ۳ نقطه ببرید: فک، شانه‌ها و شکم. ببینید کدام‌یک منقبض شده و با یک بازدم آهسته آن را رها کنید.";
+      } else {
+        mbPattern = "الگوی شما: سبک عمل‌گرا و برون‌نگر";
+        mbNarrative = `
+          <p>پاسخ‌های شما نشان می‌دهد در زندگی روزمره، قطب‌نمای توجه شما بیشتر به سمت بیرون، کارهای عملی، حل مسئله و واقعیت‌های ملموس است تا کنکاش مداوم در حس‌های بدنی یا تحلیل جزئیات هیجان‌ها. این سبک در بسیاری از موقعیت‌های اجرایی یک مزیت است و به شما کمک می‌کند در بحران‌ها خونسرد و متمرکز بمانید.</p>
+          <p>تنها چالش این سبک آن است که گاهی خستگی یا فشار هیجانی به‌آرامی روی هم جمع می‌شود و خود را به‌شکل افت انرژی ناگهانی نشان می‌دهد، بدون اینکه از قبل هشدارش را جدی گرفته باشید.</p>`;
+        mbTipTitle = "پیشنهاد عملی برای شما: «چک‌این عددی بدون تحلیل اضافه»";
+        mbTipText = "لازم نیست احساساتتان را عمیق تحلیل کنید. کافی است شب‌ها یا هنگام استراحت فقط دو سؤال عینی از خود بپرسید: «انرژی بدنم الان از ۱ تا ۱۰ چند است؟» و «فشار ذهنی‌ام چند است؟» اگر انرژی زیر ۴ بود، همان را به‌عنوان علامت واقعی نیاز به استراحت جدی بگیرید.";
+      }
+
+      let valenceNote = "";
+      if (negAppraisal - posAppraisal >= 6) {
+        valenceNote = `<p style="color:#475569;"><strong>نکته تکمیلی الگوی شما:</strong> تفکیک و بیان احساسات خوشایند (مثل شادی و رضایت) برایتان به‌مراتب روان‌تر از زمانی است که هیجان‌های ناخوشایند (مثل غم یا خشم) را تجربه می‌کنید.</p>`;
+      } else if (posAppraisal - negAppraisal >= 6) {
+        valenceNote = `<p style="color:#475569;"><strong>نکته تکمیلی الگوی شما:</strong> در لحظه‌های چالش، هیجان‌های ناخوشایند را با وضوح بیشتری می‌شناسید تا زمانی که در حال تجربه احساسات خوشایند هستید؛ مکث کوتاه روی لحظه‌های خوب روز می‌تواند این تعادل را جذاب‌تر کند.</p>`;
+      }
+
+      // --- بخش ۲: سبک تمرکز و پویایی ذهنی (محاسبه دقیق از ASRS بدون برچسب بالینی) ---
+      const inattIds = ["ASRS_1","ASRS_2","ASRS_3","ASRS_4","ASRS_5","ASRS_6","ASRS_7","ASRS_8","ASRS_9"];
+      const hyperIds = ["ASRS_10","ASRS_11","ASRS_12","ASRS_13","ASRS_14","ASRS_15","ASRS_16","ASRS_17","ASRS_18"];
+      const inattSum = sum(inattIds); // ۰ تا ۳۶
+      const hyperSum = sum(hyperIds); // ۰ تا ۳۶
+
+      const steadyFocusPct = Math.round(((36 - inattSum) / 36) * 100);
+      const mentalPacePct  = Math.round((hyperSum / 36) * 100);
+
+      let fPattern = "", fNarrative = "", fTipTitle = "", fTipText = "";
+
+      if (inattSum >= 17 && hyperSum >= 17) {
+        fPattern = "سبک شما: ذهن پرشتاب و تنوع‌طلب";
+        fNarrative = `
+          <p>پاسخ‌های شما نشان می‌دهد ذهنتان با سرعت و پویایی بالایی کار می‌کند و در محیط‌های تکراری یا کارهای یکنواخت خیلی سریع به‌دنبال محرک جدید می‌گردد. ممکن است هم‌زمان ایده‌ها و کارهای متعددی در سرتان باشد، اما حفظ تمرکز روی جزئیات نهایی یا نشستن طولانی در سکون برایتان انرژی زیادی ببرد.</p>
+          <p>این سبک در کارهای خلاقانه، پویا و موقعیت‌هایی که نیاز به سرعت واکنش دارند می‌تواند بسیار پرانرژی باشد، به شرطی که برای کارهای روتین ساختار بیرونی ساده‌ای داشته باشید.</p>`;
+        fTipTitle = "پیشنهاد عملی برای تمرکز شما: «قانون ۵ دقیقه + پارکینگ افکار»";
+        fTipText = "برای شروع کارهای خسته‌کننده، به خودتان بگویید فقط ۵ دقیقه انجامش می‌دهم (شروع کار سخت‌ترین بخش است). هم‌زمان یک برگه کنار دستتان بگذارید تا هر ایده یا کار فرعی که وسط کار به ذهنتان آمد، سریع روی آن بنویسید و بعداً سراغش بروید تا رشته تمرکزتان پاره نشود.";
+      } else if (inattSum >= 17 && hyperSum < 17) {
+        fPattern = "سبک شما: تمرکزِ وابسته به انگیزه و معنا";
+        fNarrative = `
+          <p>در ظاهر ممکن است فردی آرام و کم‌شتاب باشید، اما در درون، تمرکز شما به‌شدت به میزان جذابیت یا فوریت کار وابسته است. وقتی کاری برایتان معنادار و جالب باشد می‌توانید عمیق در آن غرق شوید، اما شروع کردن کارهای طولانی، اداری یا تکراری ممکن است با تعلل یا حواس‌پرتی همراه شود.</p>
+          <p>این الگو نشان می‌دهد مغز شما برای فعال‌شدن بیشتر از «فشار و اجبار»، به «شفافیت قدم اول» و پاداش‌های کوتاه‌مدت نیاز دارد.</p>`;
+        fTipTitle = "پیشنهاد عملی برای تمرکز شما: «خردکردن به گام‌های ۱۰ دقیقه‌ای»";
+        fTipText = "کارهای بزرگ و مبهم را به کوچک‌ترین قدم ممکن بشکنید (به‌جای «انجام پروژه»، بنویسید «باز کردن فایل و نوشتن فقط ۳ خط»). استفاده از تایمر ۱۵ دقیقه‌ای بدون چک‌کردن گوشی، اصطکاک شروع کار را به‌شدت پایین می‌آورد.";
+      } else if (inattSum < 17 && hyperSum >= 17) {
+        fPattern = "سبک شما: انرژی اجرایی بالا و پرشتاب";
+        fNarrative = `
+          <p>شما معمولاً از پسِ سازمان‌دهی، پیگیری جزئیات و به‌پایان‌رساندن کارها به‌خوبی برمی‌آیید، اما در عین حال سطح انرژی و موتور درونی‌تان بالاست. ممکن است آرام‌گرفتن در زمان استراحت، منتظرماندن در صف یا نشستن طولانی بدون تحرک برایتان کمی کلافه‌کننده باشد.</p>
+          <p>به زبان ساده، توان پیشبرد کارهایتان بالاست، اما سیستم ذهنی‌تان به تخلیه سالم انرژی و وقفه‌های حرکتی کوتاه نیاز دارد تا دچار فرسودگی نشود.</p>`;
+        fTipTitle = "پیشنهاد عملی برای تمرکز شما: «میکرو-وقفه‌های حرکتی»";
+        fTipText = "به‌جای اینکه خودتان را مجبور کنید ساعت‌ها بی‌حرکت بنشینید، هر ۴۵ دقیقه فقط ۲ دقیقه بلند شوید، کمی راه بروید یا کشش ساده انجام دهید. این کار باعث می‌شود در طول کار آرامش و دقت بسیار بیشتری داشته باشید.";
+      } else {
+        fPattern = "سبک شما: تمرکز پایدار و ساختارمند";
+        fNarrative = `
+          <p>پاسخ‌های شما نشان می‌دهد در مدیریت توجه، پیگیری جزئیات و حفظ ریتم آرام و پیوسته در کارهای روزمره ثبات بسیار خوبی دارید. حتی در کارهای تکراری یا زمان‌بر، معمولاً می‌توانید بدون بی‌قراری زیاد مسیرتان را حفظ کنید و کارها را به سرانجام برسانید.</p>
+          <p>این ویژگی یک نقطه قوت مهم برای یادگیری عمیق، برنامه‌ریزی بلندمدت و حفظ آرامش در محیط‌های شلوغ است.</p>`;
+        fTipTitle = "پیشنهاد عملی برای تمرکز شما: «محافظت از ساعات طلایی تمرکز»";
+        fTipText = "برای بهره‌وری بیشتر، سخت‌ترین و مهم‌ترین کار روزتان را در همان بازه‌ای بگذارید که بیشترین انرژی ذهنی را دارید و در آن ۴۵ دقیقه نوتیفیکیشن گوشی را خاموش کنید تا از ظرفیت تمرکز عمیقتان بیشترین بهره را ببرید.";
+      }
+
+      const renderBar = (label, pct, barGrad, pillBg, pillColor) => `
+        <div class="metric-row">
+          <div class="metric-head">
+            <span>${label}</span>
+            <span class="metric-pct" style="background:${pillBg}; color:${pillColor};">${toFaNum(pct)}٪</span>
+          </div>
+          <div class="metric-track">
+            <div class="metric-fill" style="width:${pct}%; background:${barGrad};"></div>
+          </div>
+        </div>`;
+
+      return `
+        <div class="profile-wrap">
+          <div class="profile-section sec-mindbody">
+            <div class="profile-title">۱. نقشه ارتباط ذهن، بدن و هیجان</div>
+            <div class="archetype-tag tag-mindbody">${mbPattern}</div>
+            ${renderBar("آگاهی و گوش‌دادن به سیگنال‌های بدن", listenPct, "linear-gradient(90deg, #6EA8A6, #96C9C7)", "#E4F3F2", "#265958")}
+            ${renderBar("آرام‌سازی و خودتنظیمی از طریق بدن", selfRegPct, "linear-gradient(90deg, #988BC4, #BCB2DF)", "#F0ECFA", "#4A3F73")}
+            ${renderBar("احساس امنیت و اعتماد به بدن", trustPct, "linear-gradient(90deg, #74B59A, #9ED1BB)", "#E8F6F0", "#295E48")}
+            ${renderBar("شفافیت و بیان هیجان‌ها", clarityPct, "linear-gradient(90deg, #D28B94, #E6B1B8)", "#FBEFF1", "#783B43")}
+            <div class="insight-box">
+              ${mbNarrative}
+              ${valenceNote}
+            </div>
+            <div class="tip-box tip-mindbody">
+              <div class="tip-title">${mbTipTitle}</div>
+              <div>${mbTipText}</div>
+            </div>
+          </div>
+
+          <div class="profile-section sec-focus">
+            <div class="profile-title">۲. سبک تمرکز و پویایی ذهنی</div>
+            <div class="archetype-tag tag-focus">${fPattern}</div>
+            ${renderBar("ثبات تمرکز در کارهای روزمره و روتین", steadyFocusPct, "linear-gradient(90deg, #7BA3CE, #A6C4E4)", "#EAF2FB", "#2C4E73")}
+            ${renderBar("پویایی و شتاب انرژی ذهنی", mentalPacePct, "linear-gradient(90deg, #A394CE, #C5B9E6)", "#F2EEFA", "#4F407A")}
+            <div class="insight-box">
+              ${fNarrative}
+            </div>
+            <div class="tip-box tip-focus">
+              <div class="tip-title">${fTipTitle}</div>
+              <div>${fTipText}</div>
+            </div>
+          </div>
+
+          <div class="screenshot-hint">اگر مایل به نگهداری این پروفایل هستید، می‌توانید همین الان از این صفحه اسکرین‌شات بگیرید.</div>
+          <div class="profile-note">یادآوری: این پروفایل صرفاً بر اساس الگوی پاسخ‌های شما در همین فرم و با هدف خودشناسی و آموزش تهیه شده است و به‌هیچ‌وجه جایگزین ارزیابی یا تشخیص تخصصی نیست.</div>
+        </div>`;
+    }
+
+    function renderProfilePage() {
+      progressBar.style.width = "100%";
+      metaPercent.textContent = "۱۰۰٪";
+      scrollTopSmooth();
+      app.innerHTML = `
+        <span class="badge">ثبت با موفقیت انجام شد</span>
+        <h2>سپاس صمیمانه از مشارکت شما!</h2>
+        <p>پاسخ‌های شما به‌صورت کاملاً ناشناس و محرمانه ذخیره شد. در ادامه پروفایل تحلیلی اختصاصی خود را مشاهده می‌کنید:</p>
+        ${cachedProfileHtml}
+        <button class="btn btn-primary btn-full" style="margin-top:20px;" onclick="showEmailPage()">ادامه: دریافت فایل هدیه و خلاصه نتایج پژوهش ←</button>`;
+    }
+
+    function showEmailPage() {
+      scrollTopSmooth();
+      app.style.animation = 'none';
+      app.offsetHeight;
+      app.style.animation = null;
+      app.innerHTML = `
+        <span class="badge">گام پایانی (اختیاری)</span>
+        <h2>دریافت خلاصه یافته‌های این پژوهش</h2>
+        <p>اگر مایل هستید پس از پایان جمع‌آوری داده‌ها و تحلیل نهایی، <strong>خلاصه نتایج علمی این پژوهش</strong> (به زبان ساده و کاربردی) برایتان ارسال شود، می‌توانید ایمیل خود را در کادر زیر وارد کنید.</p>
+        <div class="privacy-pill">
+          <strong>تضمین ناشناسی:</strong> ایمیل شما در فایلی کاملاً جداگانه ذخیره می‌شود و به هیچ عنوان به پاسخ‌های پرسشنامه شما متصل نخواهد شد.
+        </div>
+        <input type="email" id="emailInput" class="input-field" placeholder="example@gmail.com" dir="ltr" style="text-align:left;" onkeydown="if(event.key==='Enter') handleEmailSubmit()">
+        <div class="error-msg" id="emailErr">لطفاً یک آدرس ایمیل معتبر وارد کنید.</div>
+        <button class="btn btn-primary btn-full" id="emailSubmitBtn" onclick="handleEmailSubmit()">ثبت ایمیل و رفتن به دانلود فایل هدیه</button>
+        <div class="nav" style="margin-top:14px;">
+          <button class="btn btn-ghost" onclick="renderProfilePage()">→ بازگشت به پروفایل من</button>
+          <button class="btn btn-ghost" onclick="showFinalGoodbye(false)">رد کردن و دانلود فایل هدیه</button>
+        </div>`;
+    }
+
+    function handleEmailSubmit() {
+      const email = document.getElementById('emailInput').value.trim();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        document.getElementById('emailErr').style.display = 'block';
+        return;
+      }
+      document.getElementById('emailErr').style.display = 'none';
+      const btn = document.getElementById('emailSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = "در حال ثبت ایمیل...";
+
+      if (typeof google !== "undefined" && google.script) {
+        google.script.run
+          .withSuccessHandler(() => showFinalGoodbye(true))
+          .withFailureHandler(() => {
+            btn.disabled = false;
+            btn.textContent = "ثبت ایمیل و رفتن به دانلود فایل هدیه";
+            const err = document.getElementById('emailErr');
+            err.textContent = "اختلالی در اتصال رخ داد؛ لطفاً دوباره تلاش کنید.";
+            err.style.display = 'block';
+          })
+          .submitEmail(email);
+      } else {
+fetch(GAS_WEB_APP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'email', email: email })
+        })
+          .then(r => r.json())
+          .then(() => showFinalGoodbye(true))
+          .catch(() => showFinalGoodbye(false)); 
+      }
+    }
+
+    function showFinalGoodbye(emailSaved) {
+      scrollTopSmooth();
+      app.innerHTML = `
+        <span class="badge">پایان پرسشنامه</span>
+        <h2>از همراهی ارزشمند شما سپاسگزاریم!</h2>
+        <p>${emailSaved
+          ? "ایمیل شما با موفقیت و به‌صورت کاملاً جدا از پاسخ‌های پرسشنامه ثبت شد. پس از اتمام تحلیل‌ها، خلاصه نتایج پژوهش برایتان ارسال خواهد شد."
+          : "مشارکت شما با موفقیت ثبت شد. همراهی شما کمک بزرگی به پیشبرد این پژوهش علمی است."}</p>
+
+        <div class="toolkit-header">
+          <span class="toolkit-kicker">هدیه مشارکت در پژوهش علمی</span>
+          <div class="toolkit-main-title">جعبه‌ابزار ۲ دقیقه‌ای تنظیم سیستم عصبی، ذهن و تمرکز</div>
+          <p class="toolkit-sub">چهار تکنیک کوتاه و مبتنی بر علوم اعصاب شناختی که می‌توانید در کمتر از ۲ دقیقه و در هر مکانی اجرا کنید تا کنترل بدن و توجه خود را دوباره به دست بگیرید:</p>
+          <div id="pdfDownloadArea">
+            <button type="button" class="btn btn-soft btn-full" disabled>در حال آماده‌سازی نسخه PDF (اختیاری)...</button>
+          </div>
+          <div class="error-msg" id="pdfErr" style="margin-top:8px; margin-bottom:0; text-align:center;"></div>
+        </div>
+
+        <div class="toolkit-cards">
+          <div class="tech-card tech-1">
+            <div class="tech-head">
+              <span class="tech-num">۱</span>
+              <div>
+                <div class="tech-title">آه فیزیولوژیک — ترمز سریع سیستم عصبی</div>
+                <span class="tech-en">Physiological Sigh</span>
+              </div>
+            </div>
+            <div class="tech-meta">
+              <span class="tech-pill">زمان اجرا: ۳۰ ثانیه</span>
+              <span class="tech-pill">کاربرد: کاهش فوری تپش قلب، دلشوره و تنش بدنی</span>
+            </div>
+            <div class="tech-why">هنگام استرس، کیسه‌های هوایی ریز در ریه‌ها کمی جمع می‌شوند و سطح دی‌اکسیدکربن خون بالا می‌رود؛ این وضعیت به مغز پیام خطر مخابره می‌کند. «آه فیزیولوژیک» سریع‌ترین مکانیسم طبیعی بدن برای باز کردن این کیسه‌ها و فعال‌سازی عصب واگ (سیستم آرام‌ساز) است.</div>
+            <ul class="tech-steps">
+              <li><span class="step-dot">۱</span><span>یک دم عمیق از راه بینی بکشید تا ریه‌ها تقریباً پر شوند.</span></li>
+              <li><span class="step-dot">۲</span><span>بلافاصله، بدون اینکه هوا را بیرون دهید، یک دم کوتاه دوم از بینی بگیرید تا ریه‌ها کاملاً باز شوند.</span></li>
+              <li><span class="step-dot">۳</span><span>سپس هوا را بسیار آهسته و طولانی از راه دهان بیرون بدهید (بازدم حدود دو برابر دم باشد).</span></li>
+              <li><span class="step-dot">۴</span><span>همین چرخه را ۲ تا ۳ بار تکرار کنید.</span></li>
+            </ul>
+          </div>
+
+          <div class="tech-card tech-2">
+            <div class="tech-head">
+              <span class="tech-num">۲</span>
+              <div>
+                <div class="tech-title">به‌هم‌ریختن شناختی — قطع نشخوار فکری شبانه</div>
+                <span class="tech-en">Cognitive Shuffling</span>
+              </div>
+            </div>
+            <div class="tech-meta">
+              <span class="tech-pill">زمان اجرا: ۲ دقیقه</span>
+              <span class="tech-pill">کاربرد: افکار تکراری و نگران‌کننده هنگام خواب یا استراحت</span>
+            </div>
+            <div class="tech-why">مغز در لحظه به خواب رفتن به‌طور طبیعی وارد حالتی از تصاویر پراکنده و بی‌ربط می‌شود؛ اما وقتی درگیر تحلیل مشکلات یا برنامه‌ریزی فردا هستیم، به مغز پیام «هوشیار بمان» می‌دهیم. این تکنیک با تولید تصاویر بی‌ربط، ذهن را به‌آرامی به حالت خواب هدایت می‌کند.</div>
+            <ul class="tech-steps">
+              <li><span class="step-dot">۱</span><span>یک کلمه ساده و خنثی (بدون بار هیجانی) انتخاب کنید؛ مثلاً «پنجره».</span></li>
+              <li><span class="step-dot">۲</span><span>با حرف اول آن (پ) چند کلمه بی‌ربط در ذهن بسازید و هر کدام را ۲ ثانیه تصور کنید (پرتقال، پتو، پروانه، پل...).</span></li>
+              <li><span class="step-dot">۳</span><span>وقتی کلمه‌ای به ذهنتان نرسید، سراغ حرف بعدی (ن) بروید (نان، نردبان، نهنگ...).</span></li>
+              <li><span class="step-dot">۴</span><span>به‌سادگی همین روند را ادامه دهید تا ذهن از مدار تحلیل و نگرانی خارج شود.</span></li>
+            </ul>
+          </div>
+
+          <div class="tech-card tech-3">
+            <div class="tech-head">
+              <span class="tech-num">۳</span>
+              <div>
+                <div class="tech-title">قانون شروع ۵ دقیقه‌ای و پارکینگ افکار</div>
+                <span class="tech-en">غلبه بر فلج شروع کارها</span>
+              </div>
+            </div>
+            <div class="tech-meta">
+              <span class="tech-pill">زمان اجرا: ۱ دقیقه آماده‌سازی</span>
+              <span class="tech-pill">کاربرد: تعلل در شروع کارهای خسته‌کننده یا پرش حواس</span>
+            </div>
+            <div class="tech-why">در بسیاری از مواقع مشکل اصلی ناتوانی در انجام کار نیست؛ بلکه اصطکاک ذهنی در لحظه شروع و هجوم ایده‌های فرعی در میانه کار است.</div>
+            <ul class="tech-steps">
+              <li><span class="step-dot">۱</span><span><strong>قرارداد ۵ دقیقه‌ای:</strong> به‌جای تصمیم به تمام کردن کار، فقط به خودتان قول دهید ۵ دقیقه روی کوچک‌ترین قدم آن وقت بگذارید (مثلاً باز کردن فایل و نوشتن سه خط). پس از ۵ دقیقه اجازه دارید کار را رها کنید؛ اما اغلب عبور از آستانه شروع باعث ادامه یافتن کار می‌شود.</span></li>
+              <li><span class="step-dot">۲</span><span><strong>پارکینگ افکار:</strong> یک برگه ساده کنار دستتان بگذارید. هر زمان وسط کار یاد کار دیگری افتادید (مثل چک کردن پیام یا جستجوی موضوعی)، به‌جای رها کردن کار اصلی، آن را در دو کلمه روی برگه یادداشت کنید و به کارتان برگردید تا رشته تمرکزتان پاره نشود.</span></li>
+            </ul>
+          </div>
+
+          <div class="tech-card tech-4">
+            <div class="tech-head">
+              <span class="tech-num">۴</span>
+              <div>
+                <div class="tech-title">نام‌گذاری دقیق هیجان + اسکن ۳ نقطه</div>
+                <span class="tech-en">Affect Labeling — پل زدن بین بدن و ذهن</span>
+              </div>
+            </div>
+            <div class="tech-meta">
+              <span class="tech-pill">زمان اجرا: ۴۵ ثانیه</span>
+              <span class="tech-pill">کاربرد: حس ناخوشایند و مبهم در طول روز</span>
+            </div>
+            <div class="tech-why">پژوهش‌های تصویربرداری مغزی نشان می‌دهد تبدیل یک احساس مبهم به یک کلمه مشخص (Affect Labeling) فعالیت مرکز هشدار مغز (آمیگدال) را کاهش می‌دهد و بخش تنظیم‌کننده (قشر پیش‌پیشانی) را فعال می‌کند.</div>
+            <ul class="tech-steps">
+              <li><span class="step-dot">۱</span><span><strong>اسکن ۳ نقطه:</strong> به مدت ۱۵ ثانیه فقط به سه نقطه از بدنتان توجه کنید: فک، شانه‌ها و شکم. هر کدام را که منقبض است با یک بازدم آرام رها کنید.</span></li>
+              <li><span class="step-dot">۲</span><span><strong>انتخاب یک کلمه دقیق:</strong> به‌جای برچسب کلی «حالم بد است» یا «استرس دارم»، دقیق‌ترین کلمه را پیدا کنید؛ مثلاً: «کلافه‌ام»، «خسته‌ام»، «دلخورم»، «تحت فشارم» یا «نگرانم».</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="quick-guide">
+          <div class="quick-guide-title">راهنمای انتخاب سریع تکنیک در لحظه</div>
+          <table class="quick-table">
+            <thead>
+              <tr>
+                <th>وضعیت فعلی شما</th>
+                <th>تکنیک پیشنهادی</th>
+                <th>هدف فوری</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>تپش قلب، دلشوره یا فشار عصبی ناگهانی</td>
+                <td>آه فیزیولوژیک (۳ بار)</td>
+                <td>فعال‌سازی فوری سیستم آرام‌ساز بدن</td>
+              </tr>
+              <tr>
+                <td>افکار تکراری و بی‌خوابی در رختخواب</td>
+                <td>به‌هم‌ریختن شناختی</td>
+                <td>خروج ذهن از چرخه تحلیل و نگرانی</td>
+              </tr>
+              <tr>
+                <td>تعلل در شروع کار یا پرش حواس</td>
+                <td>قانون ۵ دقیقه + پارکینگ افکار</td>
+                <td>کاهش اصطکاک شروع و حفظ رشته توجه</td>
+              </tr>
+              <tr>
+                <td>سنگینی مبهم، بی‌حوصلگی یا کلافگی</td>
+                <td>اسکن ۳ نقطه + نام‌گذاری دقیق</td>
+                <td>کاهش آشفتگی ذهنی و رهایی تنش بدنی</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="screenshot-hint">می‌توانید از این راهنما اسکرین‌شات بگیرید تا همیشه در گالری گوشی در دسترستان باشد.</div>
+        <div class="profile-note">یادآوری: این جعبه‌ابزار صرفاً با هدف آموزش مهارت‌های روزمره خودتنظیمی تهیه شده و جایگزین مشاوره یا ارزیابی تخصصی روان‌شناختی نیست. در صورت تداوم فشارهای روانی یا اختلال در عملکرد روزمره، گفت‌وگو با متخصص توصیه می‌شود.</div>
+
+        <button class="btn btn-ghost" style="padding-right:0; margin-top:10px;" onclick="renderProfilePage()">→ مشاهده دوباره پروفایل من</button>
+        <div class="crisis-box">
+          <strong>خطوط رایگان حمایت و مشاوره روان‌شناختی در ایران:</strong><br>
+          • صدای مشاور بهزیستی: <strong>۱۴۸۰</strong><br>
+          • اورژانس اجتماعی: <strong>۱۲۳</strong><br>
+          • سامانه مشاوره رایگان وزارت بهداشت: <strong>۱۹۰</strong>
+        </div>`;
+      prepareToolkitPdf();
+    }
+
+ function renderReadyDownloadLink(blobUrl) {
+      const area = document.getElementById('pdfDownloadArea');
+      if (!area) return;
+      area.innerHTML = `
+        <a href="${blobUrl}" download="Mind_Body_Focus_Toolkit.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">دانلود رایگان فایل PDF هدیه</a>
+        <div style="font-size:11.5px; color:var(--muted); margin-top:8px; text-align:center; line-height:1.8;">
+          اگر در مرورگر داخلی تلگرام یا واتساپ دانلود نشد، روی سه‌نقطه بالا بزنید و صفحه را در Chrome یا Safari باز کنید. در صورتی که فایل اصلاً دانلود نشد، تمام مطالب فایل PDF را می‌توانید همین پایین بخوانید.
+        </div>`;
+    }
+function prepareToolkitPdf() {
+      renderReadyDownloadLink("Mind_Body_Focus_Toolkit.pdf");
+    }
+ 
+    function submitAll() {
+      app.innerHTML = `<h2>در حال ثبت پاسخ‌های شما...</h2><p>لطفاً چند ثانیه صبر کنید.</p>`;
+      const totalSec = Math.round((Date.now() - startTime) / 1000);
+      const isiSec = (isiStartTime && isiEndTime) ? Math.round((isiEndTime - isiStartTime) / 1000) : "";
+
+      const headers = ["Timestamp", "Total_Sec", "ISI_Sec", "Block_Order", "Age", "City", "Gender", "Education", "Occupation"];
+      ALL_BLOCKS.forEach(b => b.items.forEach(i => headers.push(i.id)));
+      CLINICAL_ITEMS.forEach(i => headers.push(i.id));
+
+      const row = headers.map(h => {
+        if (h === "Timestamp") return new Date().toISOString();
+        if (h === "Total_Sec") return totalSec;
+        if (h === "ISI_Sec") return isiSec;
+        if (h === "Block_Order") return blockOrderStr;
+        return answers[h] !== undefined ? answers[h] : "";
+      });
+
+      const showError = () => {
+        app.innerHTML = `
+          <span class="badge">اختلال موقت در اتصال</span>
+          <h2>ثبت پاسخ با خطا مواجه شد</h2>
+          <p>پاسخ‌های شما پاک نشده‌اند؛ لطفاً اتصال اینترنت خود را بررسی کرده و دوباره دکمه زیر را بزنید.</p>
+          <button class="btn btn-primary btn-full" onclick="submitAll()">تلاش مجدد برای ثبت</button>`;
+      };
+
+      const onSuccess = () => {
+        cachedProfileHtml = buildPersonalProfile();
+        renderProfilePage();
+      };
+
+      if (typeof google !== "undefined" && google.script) {
+        google.script.run
+          .withSuccessHandler(res => {
+            if (res && res.status === 'ok') onSuccess();
+            else showError();
+          })
+          .withFailureHandler(showError)
+          .submitResponse({ headers, row });
+      } else {
+        fetch(GAS_WEB_APP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'response', headers, row })
+        })
+          .then(r => r.json())
+          .then(res => {
+            if (res && res.status === 'ok') onSuccess();
+            else showError();
+          })
+          .catch(showError);
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>

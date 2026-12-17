@@ -1372,8 +1372,74 @@ function prepareToolkitPdf() {
       renderReadyDownloadLink("Mind_Body_Focus_Toolkit.pdf");
     }
  
+    let pendingPayload = null;
+    let isResponseSaved = false;
+
+    function updateSaveBanner(state) {
+      let bar = document.getElementById('saveStatusBar');
+      if (!bar) {
+        bar = document.createElement('div');
+        bar.id = 'saveStatusBar';
+        bar.style.cssText = 'font-size:12.5px; padding:9px 12px; border-radius:10px; margin-bottom:14px; display:flex; align-items:center; justify-content:space-between; gap:8px; transition:all 0.25s ease;';
+        app.prepend(bar);
+      }
+
+      if (state === 'saving') {
+        bar.style.background = '#F1F5F9';
+        bar.style.color = '#475569';
+        bar.style.border = '1px solid #E2E8F0';
+        bar.innerHTML = '<span>در حال ثبت نهایی پاسخ در پس‌زمینه...</span>';
+      } else if (state === 'saved') {
+        bar.style.background = '#F0FDF4';
+        bar.style.color = '#15803D';
+        bar.style.border = '1px solid #BBF7D0';
+        bar.innerHTML = '<span>✓ پاسخ شما با موفقیت و به‌صورت ناشناس ثبت شد</span>';
+      } else if (state === 'error') {
+        bar.style.background = '#FEF2F2';
+        bar.style.color = '#B91C1C';
+        bar.style.border = '1px solid #FECACA';
+        bar.innerHTML = `
+          <span>اختلال در اتصال؛ پاسخ هنوز ثبت نشده است.</span>
+          <button onclick="sendResponseInBackground(2)" style="background:#B91C1C; color:#fff; border:none; border-radius:8px; padding:5px 10px; font-size:12px; cursor:pointer; font-family:inherit; white-space:nowrap;">تلاش مجدد</button>`;
+      }
+    }
+
+    function sendResponseInBackground(attempt) {
+      if (isResponseSaved || !pendingPayload) return;
+      updateSaveBanner('saving');
+
+      const handleOk = () => {
+        isResponseSaved = true;
+        updateSaveBanner('saved');
+      };
+
+      const handleFail = () => {
+        if (attempt < 2) {
+          setTimeout(() => sendResponseInBackground(attempt + 1), 2500);
+        } else {
+          updateSaveBanner('error');
+        }
+      };
+
+      if (typeof google !== "undefined" && google.script) {
+        google.script.run
+          .withSuccessHandler(res => (res && res.status === 'ok') ? handleOk() : handleFail())
+          .withFailureHandler(handleFail)
+          .submitResponse(pendingPayload);
+      } else {
+        fetch(GAS_WEB_APP_URL, {
+          method: 'POST',
+          keepalive: true,
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'response', ...pendingPayload })
+        })
+          .then(r => r.json())
+          .then(res => (res && res.status === 'ok') ? handleOk() : handleFail())
+          .catch(handleFail);
+      }
+    }
+
     function submitAll() {
-      app.innerHTML = `<h2>در حال ثبت پاسخ‌های شما...</h2><p>لطفاً چند ثانیه صبر کنید.</p>`;
       const totalSec = Math.round((Date.now() - startTime) / 1000);
       const isiSec = (isiStartTime && isiEndTime) ? Math.round((isiEndTime - isiStartTime) / 1000) : "";
 
@@ -1389,40 +1455,15 @@ function prepareToolkitPdf() {
         return answers[h] !== undefined ? answers[h] : "";
       });
 
-      const showError = () => {
-        app.innerHTML = `
-          <span class="badge">اختلال موقت در اتصال</span>
-          <h2>ثبت پاسخ با خطا مواجه شد</h2>
-          <p>پاسخ‌های شما پاک نشده‌اند؛ لطفاً اتصال اینترنت خود را بررسی کرده و دوباره دکمه زیر را بزنید.</p>
-          <button class="btn btn-primary btn-full" onclick="submitAll()">تلاش مجدد برای ثبت</button>`;
-      };
+      pendingPayload = { headers, row };
+      isResponseSaved = false;
 
-      const onSuccess = () => {
-        cachedProfileHtml = buildPersonalProfile();
-        renderProfilePage();
-      };
+      // نمایش فوری پروفایل تحلیلی بدون صفحه انتظار
+      cachedProfileHtml = buildPersonalProfile();
+      renderProfilePage();
 
-      if (typeof google !== "undefined" && google.script) {
-        google.script.run
-          .withSuccessHandler(res => {
-            if (res && res.status === 'ok') onSuccess();
-            else showError();
-          })
-          .withFailureHandler(showError)
-          .submitResponse({ headers, row });
-      } else {
-        fetch(GAS_WEB_APP_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'response', headers, row })
-        })
-          .then(r => r.json())
-          .then(res => {
-            if (res && res.status === 'ok') onSuccess();
-            else showError();
-          })
-          .catch(showError);
-      }
+      // شروع ثبت در پس‌زمینه هم‌زمان با نمایش پروفایل
+      sendResponseInBackground(1);
     }
 
     render();

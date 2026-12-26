@@ -4,7 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>پرسشنامه پژوهشی</title>
+  <meta name="color-scheme" content="light only">
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css">
   <style>
     :root {
       --bg-1: #F4F7F9;
@@ -154,6 +156,81 @@
       0%   { background: var(--primary); color: #fff; border-color: var(--primary); }
       45%  { background: var(--primary-soft); color: var(--primary-dark); border-color: var(--primary); }
       100% { background: var(--primary); color: #fff; border-color: var(--primary); }
+    }
+    /* استایل طیف افقی برای مقیاس‌های عددی (MAIA-2 و PAQ) */
+    .spectrum-wrap {
+      margin-top: 6px;
+      margin-bottom: 6px;
+    }
+    .spectrum-anchors {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .spectrum-anchors .anc-mid {
+      text-align: center;
+      font-weight: 500;
+      font-size: 11.5px;
+      color: #94A3B8;
+    }
+    .spectrum-anchors .anc-end {
+      text-align: left;
+    }
+    .spectrum-row {
+      display: grid;
+      grid-template-columns: repeat(var(--cols, 6), 1fr);
+      gap: 7px;
+    }
+    .spec-btn {
+      height: 52px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 16.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+      padding: 0;
+    }
+    .spec-btn:hover {
+      border-color: var(--primary);
+      background: #F4FAFA;
+    }
+    .spec-btn:active {
+      transform: scale(0.95);
+    }
+    .spec-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(63, 118, 121, 0.25);
+    }
+    .spec-btn.blinking {
+      animation: porslineBlink 0.32s ease-in-out;
+    }
+    .select-field {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: left 14px center;
+      padding-left: 40px;
+      cursor: pointer;
+    }
+    @media (max-width: 420px) {
+      .spectrum-row { gap: 5px; }
+      .spec-btn { height: 46px; font-size: 15px; border-radius: 11px; }
+      .spectrum-anchors { font-size: 11.2px; }
     }
     .input-field {
       width: 100%;
@@ -624,7 +701,9 @@ const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxCp1Mhca4nwJNk
       },
       {
         code: "MAIA2",
-        intro: "جملات زیر را بخوانید و مشخص کنید هر یک از آن‌ها به‌طور کلی تا چه حد در مورد شما در زندگی روزانه صادق است.",
+        displayMode: "spectrum",
+        anchors: { start: "۰ = هرگز", mid: "", end: "۵ = همیشه" },
+        intro: "جملات زیر را بخوانید و روی طیف <strong>۰ (هرگز) تا ۵ (همیشه)</strong> مشخص کنید هر یک از آن‌ها به‌طور کلی تا چه حد در زندگی روزانه در مورد شما صادق است.",
         items: [
           { id: "MAIA_1",  text: "به هنگام احساس تنش و استرس، متوجه محل فشار آن در بدنم می‌شوم.", opts: SCALES.MAIA },
           { id: "MAIA_2",  text: "زمانی که در بدنم حس ناخوشایند (جسمانی) دارم، متوجه می‌شوم.", opts: SCALES.MAIA },
@@ -644,7 +723,7 @@ const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxCp1Mhca4nwJNk
           { id: "MAIA_16", text: "می‌توانم به ریتم تنفسم توجه کنم، بدون اینکه حواسم به اتفاقات بیرونی پرت شود.", opts: SCALES.MAIA },
           { id: "MAIA_17", text: "علی‌رغم اتفاقاتی که در اطرافم می‌افتد، می‌توانم آگاهی‌ام را به حس‌های درون بدنم حفظ کنم.", opts: SCALES.MAIA },
           { id: "MAIA_18", text: "زمانی که در حال صحبت با کسی هستم، می‌توانم به وضعیت بدنی‌ام (ژست بدنی) توجه کنم.", opts: SCALES.MAIA },
-          { id: "AC_1",    text: "برای اطمینان از خواندن دقیق جملات، لطفاً در این سؤال گزینه «۴ - بیشتر اوقات» را انتخاب کنید.", opts: SCALES.MAIA },
+          { id: "AC_1",    text: "برای اطمینان از خواندن دقیق جملات، لطفاً در این سؤال عدد «۴» را انتخاب کنید.", opts: SCALES.MAIA },
           { id: "MAIA_19", text: "می‌توانم آگاهی‌ام را به سمت بدنم برگردانم، حتی اگر حواسم پرت شود.", opts: SCALES.MAIA },
           { id: "MAIA_20", text: "می‌توانم توجه‌ام را از افکارم به احساس‌های بدنی‌ام برگردانم.", opts: SCALES.MAIA },
           { id: "MAIA_21", text: "حتی وقتی جایی از بدنم درد می‌کند یا حس ناخوشایند دارد، می‌توانم به وضعیت کلی بدنم آگاه باشم.", opts: SCALES.MAIA },
@@ -668,7 +747,9 @@ const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxCp1Mhca4nwJNk
       },
       {
         code: "PAQ",
-        intro: "میزان موافقت یا مخالفت خود را با هر یک از عبارات زیر نشان دهید. برخی سؤالات به احساسات بد یا ناخوشایند (مثل غم، خشم یا ترس) و برخی به احساسات خوب یا خوشایند (مثل شادی، لذت یا شور و هیجان) اشاره دارند.",
+        displayMode: "spectrum",
+        anchors: { start: "۱ = کاملاً مخالفم", mid: "۴ = خنثی", end: "۷ = کاملاً موافقم" },
+        intro: "میزان موافقت یا مخالفت خود را با هر یک از عبارات زیر روی طیف <strong>۱ (کاملاً مخالفم) تا ۷ (کاملاً موافقم)</strong> نشان دهید. برخی سؤالات به احساسات بد یا ناخوشایند (مثل غم، خشم یا ترس) و برخی به احساسات خوب یا خوشایند (مثل شادی، لذت یا شور و هیجان) اشاره دارند.",
         items: [
           { id: "PAQ_1",  text: "وقتی احساس بدی دارم (هیجان ناخوشایندی را تجربه می‌کنم)، نمی‌توانم کلمات مناسب برای توصیف آن احساسات پیدا کنم.", opts: SCALES.PAQ },
           { id: "PAQ_2",  text: "وقتی احساس بدی دارم، نمی‌دانم که آیا غمگینم، خشمگینم یا ترسیده‌ام.", opts: SCALES.PAQ },
@@ -682,7 +763,7 @@ const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxCp1Mhca4nwJNk
           { id: "PAQ_10", text: "وقتی احساس خوبی دارم، نمی‌توانم درباره آن احساسات با عمق یا جزئیات صحبت کنم.", opts: SCALES.PAQ },
           { id: "PAQ_11", text: "وقتی احساس خوبی دارم، نمی‌توانم معنا و مفهومی در این احساسات پیدا کنم؛ این احساسات برایم بی‌معنا هستند.", opts: SCALES.PAQ },
           { id: "PAQ_12", text: "معمولاً تلاش می‌کنم از فکر کردن درباره آنچه احساس می‌کنم، اجتناب کنم.", opts: SCALES.PAQ },
-          { id: "AC_2",   text: "برای اطمینان از دقت پاسخ‌گویی، لطفاً در این سؤال گزینه «۲ - مخالفم» را انتخاب کنید.", opts: SCALES.PAQ },
+          { id: "AC_2",   text: "برای اطمینان از دقت پاسخ‌گویی، لطفاً در این سؤال عدد «۲» را انتخاب کنید.", opts: SCALES.PAQ },
           { id: "PAQ_13", text: "وقتی اتفاق بدی می‌افتد، برایم سخت است که آنچه احساس می‌کنم را در قالب کلمات قرار دهم.", opts: SCALES.PAQ },
           { id: "PAQ_14", text: "وقتی احساس بدی دارم، درباره اینکه چه هیجانی دارم (هیجانم چیست)، سردرگم می‌شوم.", opts: SCALES.PAQ },
           { id: "PAQ_15", text: "ترجیح می‌دهم به جای احساساتم، بر چیزهایی که می‌توانم واقعاً ببینم یا لمس کنم تمرکز کنم.", opts: SCALES.PAQ },
@@ -752,6 +833,14 @@ const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxCp1Mhca4nwJNk
       }
     ];
 
+    const MAJOR_CITIES = [
+      "اراک", "اردبیل", "ارومیه", "اصفهان", "اهواز", "ایلام", "بجنورد", "بندرعباس",
+      "بوشهر", "بیرجند", "تبریز", "تهران", "خرم‌آباد", "رشت", "زاهدان", "زنجان",
+      "ساری", "سمنان", "سنندج", "شهرکرد", "شیراز", "قزوین", "قم", "کرج",
+      "کرمان", "کرمانشاه", "گرگان", "مشهد", "همدان", "یاسوج", "یزد",
+      "آبادان", "بابل", "کاشان", "کیش", "لاهیجان", "ملایر", "نجف‌آباد", "نیشابور"
+    ];
+
     const startTime = Date.now();
     let isiStartTime = null;
     let isiEndTime = null;
@@ -813,6 +902,8 @@ const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxCp1Mhca4nwJNk
       b.items.forEach((item, itemIdx) => steps.push({
         type: "choice",
         badge: "",
+        displayMode: b.displayMode || "list",
+        anchors: b.anchors || null,
         isIsiLast: b.code === "ISI" && itemIdx === b.items.length - 1,
         ...item
       }));
@@ -874,11 +965,22 @@ const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxCp1Mhca4nwJNk
       }
 
       if (s.type === "city") {
+        const prevCity = answers.City || "";
+        const isKnown = MAJOR_CITIES.includes(prevCity);
+        const isOther = prevCity !== "" && !isKnown;
+        const cityOpts = MAJOR_CITIES.map(c =>
+          `<option value="${c}" ${prevCity === c ? 'selected' : ''}>${c}</option>`
+        ).join("");
         app.innerHTML = `
           <span class="badge">اطلاعات اولیه</span>
           <div class="q-text">شهر محل سکونت فعلی شما کدام است؟</div>
-          <input type="text" id="cityInput" class="input-field" placeholder="مثلاً تهران یا اصفهان" value="${answers.City || ''}" onkeydown="if(event.key==='Enter') handleCity()">
-          <div class="error-msg" id="cityErr">لطفاً نام شهر محل سکونت خود را وارد کنید.</div>
+          <select id="citySelect" class="input-field select-field" onchange="toggleOtherCity()">
+            <option value="">-- انتخاب شهر --</option>
+            ${cityOpts}
+            <option value="__OTHER__" ${isOther ? 'selected' : ''}>سایر شهرها (وارد کردن نام شهر)</option>
+          </select>
+          <input type="text" id="cityOtherInput" class="input-field" placeholder="نام شهر خود را بنویسید" value="${isOther ? prevCity : ''}" style="display:${isOther ? 'block' : 'none'};" onkeydown="if(event.key==='Enter') handleCity()">
+          <div class="error-msg" id="cityErr">لطفاً شهر محل سکونت خود را انتخاب یا وارد کنید.</div>
           <div class="nav">
             <button class="btn btn-ghost" onclick="prevStep()">→ قبلی</button>
             <button class="btn btn-primary" onclick="handleCity()">ادامه</button>
@@ -900,15 +1002,36 @@ const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxCp1Mhca4nwJNk
 
       if (s.type === "choice") {
         const saved = answers[s.id];
-        const optsHtml = s.opts.map(o => `
-          <button class="opt-btn ${saved === o.v ? 'selected' : ''}" onclick='selectOpt(this, "${s.id}", ${JSON.stringify(o.v)})'>
-            <span class="opt-radio"></span>
-            <span>${o.l}</span>
-          </button>`).join('');
+        let bodyHtml = "";
+        if (s.displayMode === "spectrum") {
+          const anc = s.anchors || { start: "", mid: "", end: "" };
+          const btnsHtml = s.opts.map(o => `
+            <button class="spec-btn ${saved === o.v ? 'selected' : ''}" onclick='selectOpt(this, "${s.id}", ${JSON.stringify(o.v)})' aria-label="${o.l}">
+              ${toFaNum(o.v)}
+            </button>`).join('');
+          bodyHtml = `
+            <div class="spectrum-wrap">
+              <div class="spectrum-anchors">
+                <span class="anc-start">${anc.start}</span>
+                ${anc.mid ? `<span class="anc-mid">${anc.mid}</span>` : ''}
+                <span class="anc-end">${anc.end}</span>
+              </div>
+              <div class="spectrum-row" style="--cols:${s.opts.length};">
+                ${btnsHtml}
+              </div>
+            </div>`;
+        } else {
+          const optsHtml = s.opts.map(o => `
+            <button class="opt-btn ${saved === o.v ? 'selected' : ''}" onclick='selectOpt(this, "${s.id}", ${JSON.stringify(o.v)})'>
+              <span class="opt-radio"></span>
+              <span>${o.l}</span>
+            </button>`).join('');
+          bodyHtml = `<div class="options">${optsHtml}</div>`;
+        }
         app.innerHTML = `
           ${s.badge ? `<span class="badge">${s.badge}</span>` : ''}
           <div class="q-text">${s.text}</div>
-          <div class="options">${optsHtml}</div>
+          ${bodyHtml}
           <div class="nav">
             <button class="btn btn-ghost" onclick="prevStep()">→ قبلی</button>
             ${s.skippable ? `<button class="btn btn-ghost" onclick="skipOpt('${s.id}')">رد کردن این سؤال ←</button>` : `<span></span>`}
@@ -943,9 +1066,27 @@ const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxCp1Mhca4nwJNk
       nextStep();
     }
 
+    function toggleOtherCity() {
+      const sel = document.getElementById('citySelect').value;
+      const otherInp = document.getElementById('cityOtherInput');
+      if (sel === '__OTHER__') {
+        otherInp.style.display = 'block';
+        otherInp.focus();
+      } else {
+        otherInp.style.display = 'none';
+      }
+      document.getElementById('cityErr').style.display = 'none';
+    }
+
     function handleCity() {
-      const val = normalizeCityText(document.getElementById('cityInput').value);
-      if (val.length < 2) {
+      const sel = document.getElementById('citySelect').value;
+      let val = "";
+      if (sel === '__OTHER__') {
+        val = normalizeCityText(document.getElementById('cityOtherInput').value);
+      } else {
+        val = sel;
+      }
+      if (!val || val.length < 2) {
         document.getElementById('cityErr').style.display = 'block';
         return;
       }
@@ -960,7 +1101,7 @@ const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxCp1Mhca4nwJNk
       if (steps[current].isIsiLast) {
         isiEndTime = Date.now();
       }
-      document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected', 'blinking'));
+      document.querySelectorAll('.opt-btn, .spec-btn').forEach(b => b.classList.remove('selected', 'blinking'));
       btn.classList.add('selected', 'blinking');
       setTimeout(nextStep, 340);
     }
@@ -1439,19 +1580,74 @@ function prepareToolkitPdf() {
       }
     }
 
+    function computeAutoScores() {
+      const num = (id) => (typeof answers[id] === "number" ? answers[id] : null);
+      const rev5 = (id) => { const v = num(id); return v === null ? null : 5 - v; };
+      const sumVals = (vals) => vals.every(v => v !== null) ? vals.reduce((a, b) => a + b, 0) : "";
+      const meanVals = (vals) => vals.every(v => v !== null) ? Number((vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(2)) : "";
+
+      const scores = {};
+
+      // ۱. گویه‌های معکوس MAIA-2 (فرمول: 5 - نمره خام)
+      const maiaRevIds = ["MAIA_5","MAIA_6","MAIA_7","MAIA_8","MAIA_9","MAIA_10","MAIA_11","MAIA_12","MAIA_15"];
+      maiaRevIds.forEach(id => {
+        const rv = rev5(id);
+        scores[`${id}_R`] = rv !== null ? rv : "";
+      });
+
+      // ۲. کنترل توجه (۰، ۱ یا ۲ پاسخ صحیح)
+      scores.AC_Pass = (num("AC_1") === 4 ? 1 : 0) + (num("AC_2") === 2 ? 1 : 0);
+
+      // ۳. نمرات ASRS
+      const asrsInatt = ["ASRS_1","ASRS_2","ASRS_3","ASRS_4","ASRS_5","ASRS_6","ASRS_7","ASRS_8","ASRS_9"].map(num);
+      const asrsHyper = ["ASRS_10","ASRS_11","ASRS_12","ASRS_13","ASRS_14","ASRS_15","ASRS_16","ASRS_17","ASRS_18"].map(num);
+      scores.ASRS_Inatt = sumVals(asrsInatt);
+      scores.ASRS_Hyper = sumVals(asrsHyper);
+      scores.ASRS_Total = sumVals([...asrsInatt, ...asrsHyper]);
+
+      // ۴. هشت خرده‌مقیاس MAIA-2 (میانگین هر خرده‌مقیاس، بین ۰ تا ۵)
+      scores.MAIA_Noticing       = meanVals(["MAIA_1","MAIA_2","MAIA_3","MAIA_4"].map(num));
+      scores.MAIA_NotDistracting = meanVals(["MAIA_5","MAIA_6","MAIA_7","MAIA_8","MAIA_9","MAIA_10"].map(rev5));
+      scores.MAIA_NotWorrying    = meanVals([rev5("MAIA_11"), rev5("MAIA_12"), num("MAIA_13"), num("MAIA_14"), rev5("MAIA_15")]);
+      scores.MAIA_AttReg         = meanVals(["MAIA_16","MAIA_17","MAIA_18","MAIA_19","MAIA_20","MAIA_21","MAIA_22"].map(num));
+      scores.MAIA_EmoAware       = meanVals(["MAIA_23","MAIA_24","MAIA_25","MAIA_26","MAIA_27"].map(num));
+      scores.MAIA_SelfReg        = meanVals(["MAIA_28","MAIA_29","MAIA_30","MAIA_31"].map(num));
+      scores.MAIA_BodyListen     = meanVals(["MAIA_32","MAIA_33","MAIA_34"].map(num));
+      scores.MAIA_Trusting       = meanVals(["MAIA_35","MAIA_36","MAIA_37"].map(num));
+
+      // ۵. پنج خرده‌مقیاس و نمره کل PAQ (جمع گویه‌ها)
+      scores.PAQ_NDIF  = sumVals(["PAQ_2","PAQ_8","PAQ_14","PAQ_20"].map(num));
+      scores.PAQ_PDIF  = sumVals(["PAQ_5","PAQ_11","PAQ_17","PAQ_23"].map(num));
+      scores.PAQ_NDDF  = sumVals(["PAQ_1","PAQ_7","PAQ_13","PAQ_19"].map(num));
+      scores.PAQ_PDDF  = sumVals(["PAQ_4","PAQ_10","PAQ_16","PAQ_22"].map(num));
+      scores.PAQ_GEOT  = sumVals(["PAQ_3","PAQ_6","PAQ_9","PAQ_12","PAQ_15","PAQ_18","PAQ_21","PAQ_24"].map(num));
+      scores.PAQ_Total = sumVals(Array.from({length: 24}, (_, i) => num(`PAQ_${i + 1}`)));
+
+      // ۶. نمرات کل PHQ-8، GAD-7 و ISI
+      scores.PHQ8_Total = sumVals(Array.from({length: 8}, (_, i) => num(`PHQ_${i + 1}`)));
+      scores.GAD7_Total = sumVals(Array.from({length: 7}, (_, i) => num(`GAD_${i + 1}`)));
+      scores.ISI_Total  = sumVals(Array.from({length: 7}, (_, i) => num(`ISI_${i + 1}`)));
+
+      return scores;
+    }
+
     function submitAll() {
       const totalSec = Math.round((Date.now() - startTime) / 1000);
       const isiSec = (isiStartTime && isiEndTime) ? Math.round((isiEndTime - isiStartTime) / 1000) : "";
+      const autoScores = computeAutoScores();
+      const scoreKeys = Object.keys(autoScores);
 
       const headers = ["Timestamp", "Total_Sec", "ISI_Sec", "Block_Order", "Age", "City", "Gender", "Education", "Occupation"];
       ALL_BLOCKS.forEach(b => b.items.forEach(i => headers.push(i.id)));
       CLINICAL_ITEMS.forEach(i => headers.push(i.id));
+      scoreKeys.forEach(k => headers.push(k));
 
       const row = headers.map(h => {
         if (h === "Timestamp") return new Date().toISOString();
         if (h === "Total_Sec") return totalSec;
         if (h === "ISI_Sec") return isiSec;
         if (h === "Block_Order") return blockOrderStr;
+        if (h in autoScores) return autoScores[h];
         return answers[h] !== undefined ? answers[h] : "";
       });
 

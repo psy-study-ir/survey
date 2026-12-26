@@ -157,65 +157,102 @@
       45%  { background: var(--primary-soft); color: var(--primary-dark); border-color: var(--primary); }
       100% { background: var(--primary); color: #fff; border-color: var(--primary); }
     }
-    /* استایل طیف افقی برای مقیاس‌های عددی (MAIA-2 و PAQ) */
-    .spectrum-wrap {
-      margin-top: 6px;
-      margin-bottom: 6px;
+    /* استایل طیف افقی با برچسب فارسی بالای هر گزینه (سازگار با تمام ابعاد صفحه) */
+    .container.is-spectrum {
+      max-width: 680px;
+      transition: max-width 0.2s ease;
     }
-    .spectrum-anchors {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
+    .container.is-spectrum .card {
+      padding: 28px 24px;
+    }
+    .spectrum-wrap {
+      margin-top: 8px;
+      margin-bottom: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 2px 1px 4px;
+    }
+    .spectrum-grid {
+      display: grid;
+      grid-template-columns: repeat(var(--cols, 6), minmax(0, 1fr));
+      gap: 9px;
+      align-items: stretch;
+      width: 100%;
+    }
+    .spectrum-grid.cols-7 {
       gap: 8px;
+    }
+    .spec-item {
+      appearance: none;
+      -webkit-appearance: none;
+      background: transparent;
+      border: none;
+      padding: 0;
+      margin: 0;
+      min-width: 0;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-end;
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .spec-label {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      text-align: center;
       font-size: 12px;
       font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 10px;
-      line-height: 1.5;
+      line-height: 1.48;
+      color: #475569;
+      padding: 0 1px 8px;
+      word-break: keep-all;
+      transition: color 0.15s ease;
     }
-    .spectrum-anchors .anc-mid {
-      text-align: center;
-      font-weight: 500;
-      font-size: 11.5px;
-      color: #94A3B8;
-    }
-    .spectrum-anchors .anc-end {
-      text-align: left;
-    }
-    .spectrum-row {
-      display: grid;
-      grid-template-columns: repeat(var(--cols, 6), 1fr);
-      gap: 7px;
-    }
-    .spec-btn {
-      height: 52px;
+    .spec-num {
+      height: 54px;
+      width: 100%;
+      flex-shrink: 0;
       border-radius: 13px;
       border: 1.5px solid var(--border);
       background: #FFFFFF;
       color: var(--text);
-      font-size: 16.5px;
+      font-size: 17px;
       font-weight: 700;
-      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
-      padding: 0;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
     }
-    .spec-btn:hover {
+    .spec-item:hover .spec-num {
       border-color: var(--primary);
       background: #F4FAFA;
     }
-    .spec-btn:active {
+    .spec-item:hover .spec-label {
+      color: var(--primary-dark);
+    }
+    .spec-item:active .spec-num {
       transform: scale(0.95);
     }
-    .spec-btn.selected {
+    .spec-item:focus-visible .spec-num {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+    .spec-item.selected .spec-num {
       border-color: var(--primary);
       background: var(--primary);
       color: #FFFFFF;
       box-shadow: 0 4px 12px rgba(63, 118, 121, 0.25);
     }
-    .spec-btn.blinking {
+    .spec-item.selected .spec-label {
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+    .spec-item.blinking .spec-num {
       animation: porslineBlink 0.32s ease-in-out;
     }
     .select-field {
@@ -227,10 +264,53 @@
       padding-left: 40px;
       cursor: pointer;
     }
-    @media (max-width: 420px) {
-      .spectrum-row { gap: 5px; }
-      .spec-btn { height: 46px; font-size: 15px; border-radius: 11px; }
-      .spectrum-anchors { font-size: 11.2px; }
+    @media (max-width: 600px) {
+      .container.is-spectrum {
+        padding: 60px 10px 36px;
+      }
+      .container.is-spectrum .card {
+        padding: 22px 12px;
+        border-radius: 20px;
+      }
+      .container.is-spectrum .badge,
+      .container.is-spectrum .q-text,
+      .container.is-spectrum .nav {
+        padding-right: 4px;
+        padding-left: 4px;
+      }
+      .spectrum-grid { gap: 6px; }
+      .spectrum-grid.cols-7 { gap: 5px; }
+      .spec-label {
+        font-size: clamp(9.5px, 2.55vw, 11.4px);
+        line-height: 1.42;
+        padding: 0 0 7px;
+      }
+      .spec-num {
+        height: 48px;
+        font-size: 15.5px;
+        border-radius: 11px;
+      }
+    }
+    @media (max-width: 380px) {
+      .container.is-spectrum {
+        padding: 58px 6px 30px;
+      }
+      .container.is-spectrum .card {
+        padding: 20px 8px;
+        border-radius: 18px;
+      }
+      .spectrum-grid { gap: 4px; }
+      .spectrum-grid.cols-7 { gap: 3.5px; }
+      .spec-label {
+        font-size: clamp(8.6px, 2.6vw, 9.6px);
+        line-height: 1.38;
+        padding-bottom: 6px;
+      }
+      .spec-num {
+        height: 44px;
+        font-size: 14.5px;
+        border-radius: 10px;
+      }
     }
     .input-field {
       width: 100%;
@@ -584,6 +664,58 @@
       box-shadow: none;
     }
     .btn-soft:hover { background: #F4FAFA; border-color: var(--primary); }
+
+    /* باکس آبی-سبز پاستلی مینیمال لینک پُرس‌مَپ (هم‌رنگ برچسب ثبت با موفقیت) */
+    .porsmap-sign {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      width: 100%;
+      text-decoration: none;
+      background: var(--primary-soft);
+      border: 1px solid #CBE4E2;
+      border-radius: 10px;
+      padding: 6px 12px;
+      margin: 0 0 12px;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+    .porsmap-sign:hover {
+      background: #E0F0F0;
+      border-color: var(--primary);
+    }
+    .porsmap-sign-footer {
+      display: none;
+      margin: 14px 0 0;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(203, 213, 225, 0.85);
+      border-radius: 12px;
+      padding: 6px 12px;
+    }
+    .porsmap-sign-top {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .porsmap-sign-sub {
+      font-size: 11.8px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.45;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .porsmap-sign-link {
+      color: var(--primary-dark);
+      font-weight: 700;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
   </style>
 </head>
 <body>
@@ -594,7 +726,13 @@
     </div>
   </div>
 
-  <div class="container"><div class="card" id="app"></div></div>
+  <div class="container">
+    <div class="card" id="app"></div>
+    <a id="porsmapFooter" href="https://porsmap.ir" target="_blank" rel="noopener noreferrer" class="porsmap-sign porsmap-sign-footer" aria-label="پُرس‌مَپ">
+      <span class="porsmap-sign-top">طراحی شده با پُرس‌مَپ ©</span>
+      <span class="porsmap-sign-sub">پرسشنامه با پروفایل تحلیلی بسازید <span class="porsmap-sign-link">porsmap.ir</span></span>
+    </a>
+  </div>
 
   <script>
 const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxCp1Mhca4nwJNkaDxBCBP3N8YP5prekjDZX2rCX6D44RTqVWk9kId1jwYR8epO7jRVAg/exec";
@@ -609,21 +747,21 @@ const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxCp1Mhca4nwJNk
         {v:4, l:"همیشه"}
       ],
       MAIA: [
-        {v:0, l:"۰ - هرگز"},
-        {v:1, l:"۱ - خیلی به ندرت"},
-        {v:2, l:"۲ - به ندرت"},
-        {v:3, l:"۳ - برخی اوقات"},
-        {v:4, l:"۴ - بیشتر اوقات"},
-        {v:5, l:"۵ - همیشه"}
+        {v:0, l:"هرگز", labelHtml:"هرگز"},
+        {v:1, l:"خیلی به ندرت", labelHtml:"خیلی<br>به&nbsp;ندرت"},
+        {v:2, l:"به ندرت", labelHtml:"به&nbsp;ندرت"},
+        {v:3, l:"برخی اوقات", labelHtml:"برخی<br>اوقات"},
+        {v:4, l:"بیشتر اوقات", labelHtml:"بیشتر<br>اوقات"},
+        {v:5, l:"همیشه", labelHtml:"همیشه"}
       ],
       PAQ: [
-        {v:1, l:"۱ - کاملاً مخالفم"},
-        {v:2, l:"۲ - مخالفم"},
-        {v:3, l:"۳ - تا حدودی مخالفم"},
-        {v:4, l:"۴ - نه موافقم و نه مخالفم"},
-        {v:5, l:"۵ - تا حدودی موافقم"},
-        {v:6, l:"۶ - موافقم"},
-        {v:7, l:"۷ - کاملاً موافقم"}
+        {v:1, l:"کاملاً مخالفم", labelHtml:"کاملاً<br>مخالفم"},
+        {v:2, l:"مخالفم", labelHtml:"مخالفم"},
+        {v:3, l:"تا حدودی مخالفم", labelHtml:"تا<br>حدودی<br>مخالفم"},
+        {v:4, l:"نه موافقم و نه مخالفم", labelHtml:"نه<br>موافقم<br>و&nbsp;نه<br>مخالفم"},
+        {v:5, l:"تا حدودی موافقم", labelHtml:"تا<br>حدودی<br>موافقم"},
+        {v:6, l:"موافقم", labelHtml:"موافقم"},
+        {v:7, l:"کاملاً موافقم", labelHtml:"کاملاً<br>موافقم"}
       ],
       PHQ: [
         {v:0, l:"اصلاً"},
@@ -702,7 +840,6 @@ const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxCp1Mhca4nwJNk
       {
         code: "MAIA2",
         displayMode: "spectrum",
-        anchors: { start: "۰ = هرگز", mid: "", end: "۵ = همیشه" },
         intro: "جملات زیر را بخوانید و روی طیف <strong>۰ (هرگز) تا ۵ (همیشه)</strong> مشخص کنید هر یک از آن‌ها به‌طور کلی تا چه حد در زندگی روزانه در مورد شما صادق است.",
         items: [
           { id: "MAIA_1",  text: "به هنگام احساس تنش و استرس، متوجه محل فشار آن در بدنم می‌شوم.", opts: SCALES.MAIA },
@@ -748,7 +885,6 @@ const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxCp1Mhca4nwJNk
       {
         code: "PAQ",
         displayMode: "spectrum",
-        anchors: { start: "۱ = کاملاً مخالفم", mid: "۴ = خنثی", end: "۷ = کاملاً موافقم" },
         intro: "میزان موافقت یا مخالفت خود را با هر یک از عبارات زیر روی طیف <strong>۱ (کاملاً مخالفم) تا ۷ (کاملاً موافقم)</strong> نشان دهید. برخی سؤالات به احساسات بد یا ناخوشایند (مثل غم، خشم یا ترس) و برخی به احساسات خوب یا خوشایند (مثل شادی، لذت یا شور و هیجان) اشاره دارند.",
         items: [
           { id: "PAQ_1",  text: "وقتی احساس بدی دارم (هیجان ناخوشایندی را تجربه می‌کنم)، نمی‌توانم کلمات مناسب برای توصیف آن احساسات پیدا کنم.", opts: SCALES.PAQ },
@@ -848,6 +984,7 @@ const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxCp1Mhca4nwJNk
     let cachedProfileHtml = "";
     const answers = {};
     const app = document.getElementById('app');
+    const containerEl = document.querySelector('.container');
     const progressBar = document.getElementById('progressBar');
     const metaPercent = document.getElementById('metaPercent');
 
@@ -903,7 +1040,6 @@ const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxCp1Mhca4nwJNk
         type: "choice",
         badge: "",
         displayMode: b.displayMode || "list",
-        anchors: b.anchors || null,
         isIsiLast: b.code === "ISI" && itemIdx === b.items.length - 1,
         ...item
       }));
@@ -920,11 +1056,15 @@ const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxCp1Mhca4nwJNk
 
     function render() {
       isLocked = false;
+      setFooterVisible(false);
       const pct = Math.round((current / (steps.length - 1)) * 100);
       progressBar.style.width = `${pct}%`;
       metaPercent.textContent = `${toFaNum(pct)}٪`;
 
       const s = steps[current];
+      if (containerEl) {
+        containerEl.classList.toggle('is-spectrum', s.type === 'choice' && s.displayMode === 'spectrum');
+      }
 
       app.style.animation = 'none';
       app.offsetHeight;
@@ -1004,19 +1144,15 @@ const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxCp1Mhca4nwJNk
         const saved = answers[s.id];
         let bodyHtml = "";
         if (s.displayMode === "spectrum") {
-          const anc = s.anchors || { start: "", mid: "", end: "" };
+          const cols = s.opts.length;
           const btnsHtml = s.opts.map(o => `
-            <button class="spec-btn ${saved === o.v ? 'selected' : ''}" onclick='selectOpt(this, "${s.id}", ${JSON.stringify(o.v)})' aria-label="${o.l}">
-              ${toFaNum(o.v)}
+            <button type="button" class="spec-item ${saved === o.v ? 'selected' : ''}" onclick='selectOpt(this, "${s.id}", ${JSON.stringify(o.v)})' aria-label="${toFaNum(o.v)} - ${o.l}">
+              <span class="spec-label">${o.labelHtml || o.l}</span>
+              <span class="spec-num">${toFaNum(o.v)}</span>
             </button>`).join('');
           bodyHtml = `
             <div class="spectrum-wrap">
-              <div class="spectrum-anchors">
-                <span class="anc-start">${anc.start}</span>
-                ${anc.mid ? `<span class="anc-mid">${anc.mid}</span>` : ''}
-                <span class="anc-end">${anc.end}</span>
-              </div>
-              <div class="spectrum-row" style="--cols:${s.opts.length};">
+              <div class="spectrum-grid cols-${cols}" style="--cols:${cols};">
                 ${btnsHtml}
               </div>
             </div>`;
@@ -1101,7 +1237,7 @@ const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxCp1Mhca4nwJNk
       if (steps[current].isIsiLast) {
         isiEndTime = Date.now();
       }
-      document.querySelectorAll('.opt-btn, .spec-btn').forEach(b => b.classList.remove('selected', 'blinking'));
+      document.querySelectorAll('.opt-btn, .spec-item').forEach(b => b.classList.remove('selected', 'blinking'));
       btn.classList.add('selected', 'blinking');
       setTimeout(nextStep, 340);
     }
@@ -1116,6 +1252,8 @@ const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxCp1Mhca4nwJNk
     function prevStep() { if (current > 0 && !isLocked) { current--; render(); } }
 
     function showScreenOut(msg) {
+      setFooterVisible(false);
+      if (containerEl) containerEl.classList.remove('is-spectrum');
       progressBar.style.width = "100%";
       metaPercent.textContent = "۱۰۰٪";
       app.innerHTML = `<h2>با تشکر از وقت شما</h2><p>${msg}</p>`;
@@ -1283,19 +1421,40 @@ const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxCp1Mhca4nwJNk
         </div>`;
     }
 
+    function setFooterVisible(show) {
+      const f = document.getElementById('porsmapFooter');
+      if (f) f.style.display = show ? 'flex' : 'none';
+    }
+
+    function getPorsmapCtaHtml() {
+      return `
+        <a id="porsmapTopAnchor" href="https://porsmap.ir" target="_blank" rel="noopener noreferrer" class="porsmap-sign" aria-label="پُرس‌مَپ">
+          <span class="porsmap-sign-top">طراحی شده با پُرس‌مَپ ©</span>
+          <span class="porsmap-sign-sub">پرسشنامه با پروفایل تحلیلی بسازید <span class="porsmap-sign-link">porsmap.ir</span></span>
+        </a>`;
+    }
+
     function renderProfilePage() {
+      setFooterVisible(true);
+      if (containerEl) containerEl.classList.remove('is-spectrum');
       progressBar.style.width = "100%";
       metaPercent.textContent = "۱۰۰٪";
       scrollTopSmooth();
       app.innerHTML = `
+        ${getPorsmapCtaHtml()}
         <span class="badge">ثبت با موفقیت انجام شد</span>
         <h2>سپاس صمیمانه از مشارکت شما!</h2>
         <p>پاسخ‌های شما به‌صورت کاملاً ناشناس و محرمانه ذخیره شد. در ادامه پروفایل تحلیلی اختصاصی خود را مشاهده می‌کنید:</p>
         ${cachedProfileHtml}
         <button class="btn btn-primary btn-full" style="margin-top:20px;" onclick="showEmailPage()">ادامه: دریافت فایل هدیه و خلاصه نتایج پژوهش ←</button>`;
+      if (isResponseSaved) {
+        updateSaveBanner('saved');
+      }
     }
 
     function showEmailPage() {
+      setFooterVisible(true);
+      if (containerEl) containerEl.classList.remove('is-spectrum');
       scrollTopSmooth();
       app.style.animation = 'none';
       app.offsetHeight;
@@ -1352,8 +1511,11 @@ fetch(GAS_WEB_APP_URL, {
     }
 
     function showFinalGoodbye(emailSaved) {
+      setFooterVisible(true);
+      if (containerEl) containerEl.classList.remove('is-spectrum');
       scrollTopSmooth();
       app.innerHTML = `
+        ${getPorsmapCtaHtml()}
         <span class="badge">پایان پرسشنامه</span>
         <h2>از همراهی ارزشمند شما سپاسگزاریم!</h2>
         <p>${emailSaved
@@ -1522,7 +1684,12 @@ function prepareToolkitPdf() {
         bar = document.createElement('div');
         bar.id = 'saveStatusBar';
         bar.style.cssText = 'font-size:12.5px; padding:9px 12px; border-radius:10px; margin-bottom:14px; display:flex; align-items:center; justify-content:space-between; gap:8px; transition:all 0.25s ease;';
-        app.prepend(bar);
+        const topSign = document.getElementById('porsmapTopAnchor');
+        if (topSign && topSign.parentNode === app) {
+          topSign.insertAdjacentElement('afterend', bar);
+        } else {
+          app.prepend(bar);
+        }
       }
 
       if (state === 'saving') {
